@@ -609,16 +609,18 @@ textarea { width: 100%; min-height: 120px; font-family: ui-monospace, monospace;
 .wolk .bel { position: absolute; background: #fff; border-radius: 50%; }
 .wolk .b1 { width: 4cqh; height: 4cqh; left: 46%; bottom: -5cqh; } .wolk .b2 { width: 2.4cqh; height: 2.4cqh; left: 43%; bottom: -8.5cqh; }
 .wensen { display: flex; gap: 2.4cqh; }
-.wens { position: relative; width: clamp(84px, 22cqh, 170px); aspect-ratio: .86; border: 0; border-radius: 26px; background: #fdf7ee; box-shadow: 0 6px 0 #ecdcc4; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 10% 8% 6%; cursor: pointer; touch-action: none; font: inherit; }
-.wens img { width: 92%; height: 100%; object-fit: contain; pointer-events: none; min-height: 0; }
-.wens .wprijs { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; color: var(--roos); font-size: clamp(12px, 2.8cqh, 22px); line-height: 1; letter-spacing: -1px; }
+.wens { position: relative; --b: clamp(84px, 22cqh, 170px); width: var(--b); aspect-ratio: .86; border: 0; border-radius: 26px; background: #fdf7ee; box-shadow: 0 6px 0 #ecdcc4; display: flex; flex-direction: column; align-items: center; gap: calc(var(--b) * .03); padding: calc(var(--b) * .09) calc(var(--b) * .08) calc(var(--b) * .07); cursor: pointer; touch-action: none; font: inherit; }
+.wens img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; pointer-events: none; }
+.wens .wprijs { flex: 0 0 auto; display: grid; place-items: center; height: 2.1em; color: var(--roos); font-size: calc(var(--b) * .12); line-height: 1; }
+.wens .wsterren { display: grid; grid-template-rows: 1fr 1fr; gap: .05em; }
+.wens .wsterren i { font-style: normal; width: 1em; height: 1em; display: grid; place-items: center; }
 .wens.te-duur { background: #f1efe8; box-shadow: 0 6px 0 #d9d4ca; }
 .wens.te-duur img { filter: grayscale(1) opacity(.45); } .wens.te-duur .wprijs { color: #b4b2a9; }
 .wens.weg { visibility: hidden; }
 .wens.nieuw { animation: spring .6s ease; }
 .vliegster { position: fixed; z-index: 120; color: var(--roos); font-size: 28px; pointer-events: none; translate: -50% -50%; transition: left .6s ease-in, top .6s ease-in, opacity .6s; }
 .kamer .ding.nieuw { animation: spring .7s ease; }
-@media (orientation: portrait) { #lp-wolk { top: 10%; width: 94vw; padding: 2cqh 2vw; } .wensen { gap: 2vw; justify-content: center; } .wens { width: calc((94vw - 10vw) / 3); } }
+@media (orientation: portrait) { #lp-wolk { top: 10%; width: 94vw; padding: 2cqh 2vw; } .wensen { gap: 2vw; justify-content: center; } .wens { --b: calc((94vw - 10vw) / 3); } }
 
 /* Grote tocht */
 .zones.vier { grid-template-rows: repeat(4, 1fr); }
@@ -1690,7 +1692,7 @@ function spelKlaar() {
     const naam = DIERNAAM[volgende.dier] || volgende.dier;
     actie = () => speelStop(volgende);
     beeld = dierImg(volgende.dier) + `<span class="fh-logo">${LOGOS[volgende.spel] || ''}</span>`;
-    tekst = `Naar de ${naam}<small>${naamVan(volgende.spel)}</small>`;
+    tekst = `Naar ${lwVan(volgende.dier)} ${naam}<small>${naamVan(volgende.spel)}</small>`;
     stem = () => ludoZeg('verder');
   } else {
     actie = naarMenu;
@@ -2799,7 +2801,12 @@ function wensen() {
   });
   bewaar(); return v.wensen;
 }
-function sterrenRij(n) { return `<span class="wprijs" aria-hidden="true">${'★'.repeat(n)}</span>`; }
+// prijs als getalbeeld van de klas (blokjes van 2×2, zie gbPlek), zo past ook 12 in het kaartje
+function sterrenRij(n) {
+  const K = gbPlek(Math.max(0, n - 1)).kol + 1, kol = Array.from({ length: K + Math.floor((K - 1) / 2) }, (_, k) => (k % 3 === 2 ? '.35em' : '1em')).join(' ');
+  return `<span class="wprijs" aria-hidden="true"><span class="wsterren" style="grid-template-columns:${kol}">${Array.from({ length: n }, (_, i) => {
+    const q = gbPlek(i); return `<i style="grid-column:${q.kol + 1 + q.blok};grid-row:${q.rij + 1}">★</i>`; }).join('')}</span></span>`;
+}
 function tekenLudo() {
   const v = lp();
   $('lp-pot').innerHTML = `★ <b>${v.pot}</b>`;
@@ -3086,8 +3093,8 @@ const PAD_XY = [[13, 85], [25, 83], [37, 79], [50, 84], [62, 87], [74, 80], [86,
                 [16, 22], [28, 19], [40, 18], [52, 17], [64, 16], [76, 14], [88, 11]];
 const POOTJE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f1efe8"/><g fill="#b4b2a9"><ellipse cx="32" cy="40" rx="11" ry="9"/><circle cx="19" cy="27" r="5"/><circle cx="27" cy="19" r="5"/><circle cx="37" cy="19" r="5"/><circle cx="45" cy="27" r="5"/></g></svg>');
 const dierImg = id => `<img src="${beeld(id)}" alt="" onerror="this.onerror=null;this.src='${POOTJE}'">`;
-// sterren per stop (vroeger per spel en niveau; oude sterren tellen nog voor de gewone kaart)
-const stopSterren = s => { const v = vg(), w = (v.stopster || {})[stopSleutel(s)]; return w ?? (s.tocht ? 0 : sterrenVan(s.spel, s.ronde)); };
+// sterren per stop: alleen wat op die stop zelf verdiend is (14/12: geen geleende sterren meer van spel+niveau)
+const stopSterren = s => (vg().stopster || {})[stopSleutel(s)] || 0;
 const tochtOpen = () => vg().allesOpen || GEWOON.every(s => stopSterren(s) > 0);
 const stopOpen = s => vg().allesOpen || s.i === 0 || (s.i === 21 ? tochtOpen() : stopSterren(STOPS[s.i - 1]) > 0);
 const volgendeStop = () => STOPS.find(s => stopSterren(s) === 0 && stopOpen(s)) || null;
