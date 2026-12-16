@@ -865,9 +865,30 @@ span.zt-ludo { height: 92%; aspect-ratio: .8; }
 .ludo-leeft.h-ludo-denk    { animation: l-scheef 3.4s ease-in-out infinite; }
 .ludo-leeft.komt-binnen    { animation: l-binnen .9s ease-out, l-kommee 3s ease-in-out .9s infinite; }
 .ludo-leeft.vliegt-door    { animation: l-vliegbinnen 1.3s ease-out, l-zweef 2.4s ease-in-out infinite; }
-.ludo-leeft.veer           { animation: l-veer .45s ease-out !important; }
+.ludo-leeft.veer           { animation: l-hop .55s ease-out !important; }   /* 15/12 C: sprongetje bij een nieuwe houding */
+/* Meer variatie (15/12, versie C): eigen beweging voor eten, spelen, slapen en Grote tocht; 3 op rij; effecten */
+@keyframes l-hop { 0% { transform: translateY(0) scale(1.1, .85); } 40% { transform: translateY(-18%) scale(.92, 1.1); } 75% { transform: translateY(0) scale(1.08, .9); } 100% { transform: translateY(0) scale(1, 1); } }
+@keyframes l-kauw { 0%, 100% { transform: scale(1, 1); } 20% { transform: scale(1.03, .96); } 40% { transform: scale(.98, 1.03); } 60% { transform: scale(1.03, .96); } 80% { transform: scale(1, 1); } }
+@keyframes l-kwispel { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-5deg) translateY(-3%); } 75% { transform: rotate(5deg) translateY(-3%); } }
+@keyframes l-slaapadem { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 1.05); } }
+@keyframes l-stapje { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-5%) rotate(-2deg); } 75% { transform: translateY(-5%) rotate(2deg); } }
+@keyframes l-rondvlieg { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-25%, -30%) rotate(-10deg); } 50% { transform: translate(0, -50%) rotate(0); } 75% { transform: translate(15%, -28%) rotate(10deg); } }
+.ludo-leeft.h-ludo-eet     { animation: l-kauw 1.1s ease-in-out infinite; }
+.ludo-leeft.h-ludo-speel   { animation: l-kwispel .8s ease-in-out infinite; }
+.ludo-leeft.h-ludo-slaap   { animation: l-slaapadem 4.5s ease-in-out infinite; }
+.ludo-leeft.h-ludo-rugzak  { animation: l-stapje 1.2s ease-in-out infinite; }
+.ludo-leeft.rondvlieg      { animation: l-rondvlieg 2.4s ease-in-out !important; pointer-events: none !important; }
+@keyframes fx-op { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 20% { opacity: 1; transform: translate(var(--dx), -18px) scale(1.1); } 100% { opacity: 0; transform: translate(calc(var(--dx) * 1.6), -100px) scale(.8); } }
+@keyframes fx-wolk { 0% { opacity: .85; transform: scale(.5); } 100% { opacity: 0; transform: translate(var(--dx), -8px) scale(1.5); } }
+@keyframes fx-vraag { 0% { opacity: 0; transform: scale(.5); } 15%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1) translateY(-10px); } }
+.ludofx { position: fixed; z-index: 95; pointer-events: none; translate: -50% -50%; font-weight: 800; line-height: 1; animation: fx-op 1.4s ease-out forwards; }
+.ludofx.ster { color: #ffc93c; text-shadow: 0 2px 0 #e0a100; }
+.ludofx.hart { color: #ff4976; }
+.ludofx.vraag { color: #f08a00; text-shadow: 0 3px 0 #fff, 0 0 8px #fff; animation: fx-vraag 2s ease-out forwards; }
+.ludofx.wolk { width: 1em; height: 1em; border-radius: 50%; background: rgba(255, 255, 255, .85); box-shadow: 0 0 0 2px rgba(150, 120, 90, .18); animation: fx-wolk .9s ease-out forwards; }
+#maatje.zichtbaar { pointer-events: auto; cursor: pointer; }    /* tik op Ludo: hij reageert */
 .padludo { transition: left 1.6s ease-in-out, top 1.6s ease-in-out; } .padludo.spiegel img { scale: -1 1; }
-@media (prefers-reduced-motion: reduce) { .ludo-leeft { animation: none !important; } .padludo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ludo-leeft { animation: none !important; } .padludo { transition: none; } .ludofx { display: none; } }
 /* Wereld per zone (12/12, versie B): menuschermen krijgen het beeld van de zone waar Ludo is; spelschermen blijven rustig */
 body[data-wereld="0"] { background: #ffd6a5 url(achtergrond/huis.webp) center bottom / cover no-repeat; }
 body[data-wereld="1"] { background: #a8dcff url(achtergrond/boerderij.webp) center bottom / cover no-repeat; }
@@ -2709,7 +2730,8 @@ function einde(v) {
   // het verhaaltje is af: Ludo doet wat erbij hoort
   const ludo = sv.scene.ludo;
   const pose = { slaap: 'ludo-slaap', eet: 'ludo-eet', speel: 'ludo-speel', hoera: 'ludo-hoera' }[v.einde];
-  if (ludo) { ludo.el.src = `ludo/${pose}.webp`; ludo.el.onerror = () => { ludo.el.onerror = null; ludo.el.src = 'ludo/ludo-hoera.webp'; }; ludo.el.classList.add('wip'); }
+  if (ludo) { ludo.el.src = `ludo/${pose}.webp`; ludo.el.onerror = () => { ludo.el.onerror = null; ludo.el.src = 'ludo/ludo-hoera.webp'; }; ludo.el.classList.add('wip');
+    later(() => { ludo.el.classList.remove('wip'); ludo.el.classList.add('ludo-leeft', 'h-' + pose); if (pose === 'ludo-eet' || pose === 'ludo-speel') ludoFx(ludo.el, 'hart', 3); else if (pose === 'ludo-hoera') ludoFx(ludo.el, 'ster', 4); }, 650); }
   if (v.einde === 'slaap') $('s-toneel').insertAdjacentHTML('beforeend', `<div class="zzz" style="left:${(ludo || sv.scene.mand || { x: 50 }).x + 8}cqh;top:${(ludo || { y: 60, s: 30 }).y - (ludo || { s: 30 }).s * .62}cqh">Zzz</div>`);
   feestGeluid();
   ludoZeg({ slaap: 'slaap', eet: 'eten', speel: 'speel', hoera: 'juist' }[v.einde]);
@@ -2757,7 +2779,32 @@ function zetLudo(img, naam) {
   img.src = src;
   [...img.classList].filter(c => c.startsWith('h-') || c === 'wip' || c === 'komt-binnen' || c === 'vliegt-door').forEach(c => img.classList.remove(c));
   img.classList.add('ludo-leeft', 'h-' + naam);
-  if (nieuw) { img.classList.remove('veer'); void img.offsetWidth; img.classList.add('veer'); clearTimeout(img._veer); img._veer = setTimeout(() => img.classList.remove('veer'), 460); }
+  if (nieuw) { img.classList.remove('veer'); void img.offsetWidth; img.classList.add('veer'); clearTimeout(img._veer); img._veer = setTimeout(() => img.classList.remove('veer'), 560); }
+}
+// Meer variatie (15/12, C): per moment een groepje houdingen, nooit twee keer na elkaar dezelfde
+const LUDO_GROEP = {
+  juist: ['ludo-hoera', 'ludo-rug', 'ludo-vlieg'], fout: ['ludo-denk', 'ludo-snuffel'],
+  rust: ['ludo-zit', 'ludo-buik', 'ludo-voren', 'ludo'], begroet: ['ludo-zwaai', 'ludo-voren', 'ludo-omkijk'],
+  tik: ['ludo-hoera', 'ludo-rug', 'ludo-zwaai', 'ludo-omkijk'],
+};
+const ludoVorige = {};
+function kiesLudo(moment, img) {
+  const nu = img && [...img.classList].find(c => c.startsWith('h-'))?.slice(2);
+  const k = LUDO_GROEP[moment].filter(n => n !== nu && n !== ludoVorige[moment]);
+  return ludoVorige[moment] = k[Math.floor(Math.random() * k.length)];
+}
+// effectjes rond Ludo: sterretjes, hartjes, een vraagteken, stofwolkjes (los in de pagina, ruimen zichzelf op)
+function ludoFx(img, soort, n = 4) {
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = img.getBoundingClientRect(); if (!r.width) return;
+  const teken = { ster: '★', hart: '♥', vraag: '?', wolk: '' }[soort], maat = Math.max(18, Math.min(44, r.height * (soort === 'vraag' ? .32 : .16)));
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('span'); e.className = 'ludofx ' + soort; e.textContent = teken; e.setAttribute('aria-hidden', 'true');
+    const x = soort === 'vraag' ? r.left + r.width * .78 : soort === 'wolk' ? r.left + r.width * (.3 + Math.random() * .4) : r.left + r.width * (.25 + Math.random() * .5);
+    const y = soort === 'vraag' ? r.top + r.height * .12 : soort === 'wolk' ? r.bottom - maat * .4 : r.top + r.height * (.25 + Math.random() * .25);
+    e.style.cssText = `left:${x}px;top:${y}px;font-size:${maat}px;--dx:${Math.round(Math.random() * 80 - 40)}px;animation-delay:${i * .1}s`;
+    document.body.appendChild(e); setTimeout(() => e.remove(), 2300 + i * 100);
+  }
 }
 const OUDE_SPULLEN = { bot: 'pepertje', frisbee: 'vlieger', piepeend: 'blokken' };   // 11/12: Ludo is een draakje, hondenspullen omgezet
 function lp() { const v = vg(); v.bezit = v.bezit || {}; v.voer = v.voer || {};
@@ -2770,6 +2817,7 @@ function lp() { const v = vg(); v.bezit = v.bezit || {}; v.voer = v.voer || {};
 let lpTimer = null;
 function ludoHouding(naam, ms) {
   const img = $('lp-ludo'); zetLudo(img, naam);
+  if (naam === 'ludo-eet' || naam === 'ludo-speel') ludoFx(img, 'hart', 3); else if (naam === 'ludo-hoera') ludoFx(img, 'ster', 4);
   clearTimeout(lpTimer); lpTimer = null;
   if (ms) lpTimer = setTimeout(() => { lpTimer = null; zetLudo(img, 'ludo'); }, ms);
 }
@@ -2777,7 +2825,7 @@ function ludoHouding(naam, ms) {
 function lpRust() {
   later(() => {
     if (!$('ludoplek').classList.contains('actief')) return;
-    if (!lpTimer) { const nu = $('lp-ludo').getAttribute('src'); const k = ['ludo', 'ludo-zit', 'ludo-buik'].filter(n => ludoBeeld(n) !== nu); zetLudo($('lp-ludo'), k[Math.floor(Math.random() * k.length)]); }
+    if (!lpTimer) { const nu = $('lp-ludo').getAttribute('src'); zetLudo($('lp-ludo'), kiesLudo('rust', $('lp-ludo'))); }
     lpRust();
   }, 7000 + Math.random() * 4000);
 }
@@ -2785,7 +2833,7 @@ function winkel() {}                                          // de kraam staat 
 function openLudo() {
   stopAlles(); herhaalKnop = null; winkel(false);
   tekenLudo(); toonScherm('ludoplek');
-  ludoHouding('ludo-zwaai', 2200); lpRust();
+  ludoHouding(kiesLudo('begroet', $('lp-ludo')), 2200); lpRust();
 }
 // Winkel C: geen kraam en geen silhouetten. Ludo wenst altijd 3 dingen: iets om te eten, om mee te spelen en voor zijn kamer.
 function nieuweWens(soort, v, niet) {
@@ -2879,20 +2927,23 @@ function speelMet(knop) {
 }
 
 /* ---------------- Ludo als maatje in de spellen ---------------- */
-let maatjeTimer = null;
+let maatjeTimer = null, maatjeRust = true, ludoReeks = 0, ludoTikTijd = 0;
 function maatje(houding, ms = 1400) {
   const m = $('maatje');
   if (!document.querySelector('.scherm.spel.actief')) return;
-  zetLudo(m, houding); m.classList.add('zichtbaar');
-  clearTimeout(maatjeTimer); maatjeTimer = setTimeout(() => zetLudo(m, 'ludo-zit'), ms);   // in rust zit hij rustig naast het spel
+  m.classList.remove('rondvlieg'); zetLudo(m, houding); m.classList.add('zichtbaar'); maatjeRust = false;
+  clearTimeout(maatjeTimer); maatjeTimer = setTimeout(() => { zetLudo(m, kiesLudo('rust', m)); maatjeRust = true; }, ms);   // daarna rustig naast het spel
 }
+// in rust wisselt hij af en toe vanzelf van houding (15/12, C)
+setInterval(() => { const m = $('maatje'); if (m && maatjeRust && inSpel() && Date.now() >= pauzeTot) zetLudo(m, kiesLudo('rust', m)); }, 9000);
 // Ludo praat met zijn eigen stem, op een eigen kanaal (de opdracht van de verteller wordt niet onderbroken).
 // Alleen als zijn audio er is: zonder opname zegt hij niets, zodat de voorleesstem van de tablet de verteller niet stoort.
 const LUDO_ZINNEN = [{"id": "lj-1", "moment": "juist", "tekst": "Goed zo!"}, {"id": "lj-3", "moment": "juist", "tekst": "Knap gedaan!"}, {"id": "lj-4", "moment": "juist", "tekst": "Wauw, jij kan dat!"}, {"id": "lj-9", "moment": "juist", "tekst": "Hoera, juist!"}, {"id": "lj-6", "moment": "juist", "tekst": "Super!"}, {"id": "lj-7", "moment": "juist", "tekst": "Hoera!"}, {"id": "lj-8", "moment": "juist", "tekst": "Jij bent slim!"}, {"id": "lf-1", "moment": "fout", "tekst": "Bijna!"}, {"id": "lf-2", "moment": "fout", "tekst": "Oei, nog eens!"}, {"id": "lf-3", "moment": "fout", "tekst": "Hmm, kijk goed."}, {"id": "lf-4", "moment": "fout", "tekst": "Geeft niks!"}, {"id": "lf-5", "moment": "fout", "tekst": "Oeps! Probeer nog eens."}, {"id": "lt-1", "moment": "menu", "tekst": "Hoi! Ik ben Ludo. Speel je mee?"}, {"id": "lt-2", "moment": "menu", "tekst": "Ik vind dieren zo leuk!"}, {"id": "lt-7", "moment": "menu", "tekst": "Welk spelletje kies jij?"}, {"id": "lt-4", "moment": "menu", "tekst": "Ik heb zin in een koekje. Verdien jij een ster?"}, {"id": "lt-5", "moment": "stil", "tekst": "Kom op, jij kan dit!"}, {"id": "lt-6", "moment": "stil", "tekst": "Tik maar, ik help je!"}, {"id": "ll-1", "moment": "eten", "tekst": "Mmm, lekker!"}, {"id": "le-1", "moment": "slaap", "tekst": "Slaapwel!"}, {"id": "le-3", "moment": "speel", "tekst": "Kom, we spelen!"}, {"id": "lk-1", "moment": "kijk", "tekst": "Kijk eerst goed."}, {"id": "lv-1", "moment": "verder", "tekst": "Nog eentje?"}, {"id": "lv-2", "moment": "verder", "tekst": "Kom, we spelen verder!"}];
 let ludoBron = null, ludoLaatst = 0;
-function ludoZeg(moment) {
+function ludoZeg(moment, ids) {
   if (!ctx) return;
-  const opties = LUDO_ZINNEN.filter(z => z.moment === moment);
+  const opties = ids ? LUDO_ZINNEN.filter(z => ids.includes(z.id)) : LUDO_ZINNEN.filter(z => z.moment === moment);
+  if (!opties.length) return;
   const z = opties[Math.floor(Math.random() * opties.length)];
   laadEen('ludo-' + z.id).then(buf => {
     if (!buf) return;
@@ -2903,11 +2954,21 @@ function ludoZeg(moment) {
 }
 const inSpel = () => !!document.querySelector('.scherm.spel.actief');
 const _juist = juistGeluid, _fout = foutGeluid;
-juistGeluid = () => { _juist(); maatje('ludo-hoera'); if (inSpel() && Math.random() < 1 / 3) ludoZeg('juist'); };
+juistGeluid = () => {
+  _juist(); const m = $('maatje');
+  if (!inSpel()) return;
+  if (++ludoReeks >= 3) {                                    // 3 juist op rij: Ludo vliegt een rondje met veel sterren
+    ludoReeks = 0; maatje('ludo-vlieg', 2600);
+    m.classList.remove('veer'); void m.offsetWidth; m.classList.add('rondvlieg'); setTimeout(() => m.classList.remove('rondvlieg'), 2450);
+    ludoFx(m, 'ster', 8); setTimeout(() => ludoFx(m, 'ster', 6), 700);
+  } else { maatje(kiesLudo('juist', m)); ludoFx(m, 'ster', 4); }
+  if (Math.random() < 1 / 3) ludoZeg('juist');
+};
 let snelleFouten = [];
 foutGeluid = () => {
-  _fout(); maatje('ludo-denk');
+  _fout(); ludoReeks = 0;
   if (!inSpel()) return;
+  maatje(kiesLudo('fout', $('maatje'))); ludoFx($('maatje'), 'vraag', 1);
   const nu = Date.now(); snelleFouten = snelleFouten.filter(t => nu - t < 5000); snelleFouten.push(nu);
   if (snelleFouten.length >= 2 && !$('memoryspel').classList.contains('actief')) {    // gokken? even stoppen en kijken
     snelleFouten = []; kijkEerstGoed(); return;
@@ -2933,9 +2994,19 @@ naarMenu = () => { _naarMenu(); if (Math.random() < .35 && Date.now() - ludoLaat
 let laatsteTik = Date.now();
 window.addEventListener('pointerdown', () => { laatsteTik = Date.now(); }, true);
 setInterval(() => {
-  if (inSpel() && Date.now() - laatsteTik > 15000 && Date.now() - ludoLaatst > 30000) { maatje('ludo-zwaai', 3000); ludoZeg('stil'); }
+  if (inSpel() && Date.now() - laatsteTik > 15000 && Date.now() - ludoLaatst > 30000) { maatje(kiesLudo('begroet', $('maatje')), 3000); ludoZeg('stil'); }
 }, 3000);
-new MutationObserver(() => $('maatje').classList.toggle('zichtbaar', !!document.querySelector('.scherm.spel.actief')))
+// tik op Ludo: hij reageert met een houding, sterretjes en soms een zinnetje (15/12, C)
+const TIK_ZINNEN = { spel: ['lt-5', 'le-3', 'lv-2'], kamer: ['lt-2', 'le-3', 'lj-7'] };
+document.addEventListener('click', e => {
+  const id = e.target.id; if (id !== 'maatje' && id !== 'lp-ludo') return;
+  if (Date.now() - ludoTikTijd < 1500 || Date.now() < pauzeTot) return; ludoTikTijd = Date.now();
+  if (id === 'maatje') { if (!inSpel()) return; maatje(kiesLudo('tik', e.target), 1800); }
+  else { if (lpTimer) return; ludoHouding(kiesLudo('tik', e.target), 1800); }
+  ludoFx(e.target, 'ster', 3);
+  if (Date.now() - ludoLaatst > 5000) ludoZeg(null, TIK_ZINNEN[id === 'maatje' ? 'spel' : 'kamer']);
+});
+new MutationObserver(() => { const aan = !!document.querySelector('.scherm.spel.actief'); $('maatje').classList.toggle('zichtbaar', aan); if (!aan) ludoReeks = 0; })
   .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
 /* ---------------- memory ---------------- */
@@ -3206,13 +3277,14 @@ function tekenKaart() {
         // kwam Ludo van een vorige stop in deze zone? dan staat hij eerst daar en wandelt hij naar de nieuwe stop
         const van = ludoOpKaart && ludoOpKaart.zz === zz && ludoOpKaart.k < k ? XY[ludoOpKaart.k] : null;
         reisNaar = van ? { x, y, spiegel: x < van[0], tocht } : null;
-        const [lx, ly] = van || [x, y], pose = van && !tocht ? 'ludo-loop' : tocht ? 'ludo-rugzak' : 'ludo-zwaai';
+        const [lx, ly] = van || [x, y], pose = van && !tocht ? 'ludo-loop' : tocht ? 'ludo-rugzak' : kiesLudo('begroet');
         return `<span class="padludo${lx < 20 ? ' rechts' : ''}${van && x < van[0] ? ' spiegel' : ''}" style="left:${lx}%;top:${ly}%"><img class="ludo-leeft h-${pose}" src="ludo/${pose}.webp" alt=""></span>`; })() : ''}
       </div><div class="padx" aria-hidden="true">${WEZENS[r]()}</div>`;
     if (nu && nu.ronde === r + 1 && !!nu.tocht === tocht) ludoOpKaart = { zz, k: (nu.i % 21) - r * 7 };
     if (reisNaar) { const doel = reisNaar, pl = pad.querySelector('.padludo'); reisNaar = null;
       later(() => { pl.classList.toggle('rechts', doel.x < 20); pl.style.left = doel.x + '%'; pl.style.top = doel.y + '%'; }, 500);
-      later(() => { pl.classList.remove('spiegel'); zetLudo(pl.querySelector('img'), doel.tocht ? 'ludo-rugzak' : 'ludo-zwaai'); }, 2200); }
+      [700, 1100, 1500, 1900].forEach(t => later(() => ludoFx(pl.querySelector('img'), 'wolk', 2), t));   // stofwolkjes onder het wandelen
+      later(() => { pl.classList.remove('spiegel'); zetLudo(pl.querySelector('img'), doel.tocht ? 'ludo-rugzak' : kiesLudo('begroet')); }, 2200); }
     pad.querySelectorAll('.stop').forEach(b => b.addEventListener('click', () => kiesStop(STOPS[Number(b.dataset.i)], b)));
     pad.querySelector('.naarkaart').addEventListener('click', () => { kaartZone = null; tekenKaart(); });
     pad.querySelectorAll('.zonepijl').forEach(b => b.addEventListener('click', () => {
