@@ -1540,7 +1540,7 @@ function spreekNu(sleutel, tekst, einde) {
 const spreekZin = (tekst, klaar) => spreek(slugZin(tekst), tekst, klaar);
 // Klanken: zinsbegin ("Wat begint met") + de losse klank die de ouder koos (k-g-2 ...). Ontbreekt er een, dan de hele zin zoals vroeger.
 const KLANK_IDS = ['h', 'k', 'v', 'ee', 'p', 's', 'm', 'aa', 'o', 'g', 'z', 'n', 'b', 't', 'l', 'f', 'a'];
-const klankKeuze = () => { try { return JSON.parse(localStorage.getItem('ludogo-klanken')) || {}; } catch (e) { return {}; } };
+const klankKeuze = () => { try { return JSON.parse(localStorage.getItem('ludogo-klanken-2')) || {}; } catch (e) { return {}; } };
 const klankSleutel = kl => `k-${kl}-${klankKeuze()[kl] || 1}`;
 function spreekKlank(begin, kl, tekst) {
   const nr = ++spraakNr;
@@ -1551,6 +1551,7 @@ function spreekKlank(begin, kl, tekst) {
     else spreek(slugZin(tekst), tekst);
   });
 }
+const zegVraag = v => v.klank ? spreekKlank(v.begin, v.klank, v.tekst) : spreek(v.sleutel, v.tekst);   // ook na een fout antwoord
 function stopSpraak(afbreken) {
   spraakNr++;
   const w = wachtend; wachtend = null;
@@ -1895,7 +1896,7 @@ function volgendeKeuzevraag() {
   $('k-paneel').classList.toggle('leeg', !woord);
   $('k-woord').classList.toggle('letter', !v.woordHtml && !!v.woord && v.woord.length <= 3);
   if (v.leg) legWoord(v);
-  later(() => { if (!kv.bezig) (v.klank ? spreekKlank(v.begin, v.klank, v.tekst) : spreek(v.sleutel, v.tekst)); }, 350);
+  later(() => { if (!kv.bezig) zegVraag(v); }, 350);
   bijSpraak = null;
   if (v.traag) {                                   // rijm: de woorden lichten één voor één op, mee met de stem
     const delen = $('k-woord').querySelectorAll('.rijmpaar > span:not(.en)');
@@ -1983,7 +1984,7 @@ function tikKeuze(kaart, id) {
     kaart.classList.remove('fout'); void kaart.offsetWidth; kaart.classList.add('fout');
     foutGeluid(); tril([30, 40, 30]);
     if (kv.fouten >= (kv.vier ? 3 : 2)) document.querySelector(`#k-kaarten .kaart[data-id="${v.doel[kv.stap]}"]`)?.classList.add('hint');
-    later(() => spreek(v.sleutel, v.tekst), 650);
+    later(() => zegVraag(v), 650);
   }
 }
 // Waar is …? = één ladder van K1 tot het eerste leerjaar. Niveau 1-3 zijn banden van treden (BANDEN).
@@ -2197,9 +2198,9 @@ function getalbeeld(n, tot = n, cls = '') {
 function volgendeTelronde() {
   if (tv.nr >= tv.rondes.length) return spelKlaar();
   $('t-veld').classList.toggle('zelf', !!tv.zelf);
+  $('t-getallen').classList.toggle('janee', !!tv.evenveel);      // voor de returns hieronder, anders houden Tel zelf en Tel verder de ja/nee-stijl
   if (tv.zelf) return volgendeZelfronde();
   if (tv.verder) return volgendeTrap();
-  $('t-getallen').classList.toggle('janee', !!tv.evenveel);
   if (tv.evenveel) return volgendeEvenveel();
   const r = tv.rondes[tv.nr];
   Object.assign(tv, { fouten: 0, eerste: null, bezig: false, start: performance.now() });
@@ -3433,7 +3434,7 @@ function houdVast(el) {
 }
 houdVast($('menu-logo')); houdVast($('ouderknop'));
 $('k-oor').addEventListener('click', () => $('k-herhaal').click());
-$('k-herhaal').addEventListener('click', () => { if (kv && !kv.bezig && kv.vragen[kv.nr]) { const v = kv.vragen[kv.nr]; v.klank ? spreekKlank(v.begin, v.klank, v.tekst) : spreek(v.sleutel, v.tekst); } });
+$('k-herhaal').addEventListener('click', () => { if (kv && !kv.bezig && kv.vragen[kv.nr]) zegVraag(kv.vragen[kv.nr]); });
 $('t-herhaal').addEventListener('click', () => { if (!tv || tv.bezig || (tv.evenveel && $('t-getallen').style.visibility === 'hidden')) return; if (!tv.verder) return spreek(tv.sleutel, tv.tekst);
   const r = tv.rondes[tv.nr]; tv.bezig = true; zegTrap(r, r.i, () => { tv.bezig = false; }); });
 $('mm-herhaal').addEventListener('click', () => { if (mm && !mm.bezig) spreek(mm.sleutel, mm.tekst); });
@@ -3766,7 +3767,7 @@ function tekenLuisterlijst() {
       `<button type="button" class="${(keuze[kl] || 1) === n ? 'gekozen' : ''}" data-kl="${kl}" data-n="${n}">▶ ${n}</button>`).join('')}</div>`).join('')
     + '<h3>Dieren</h3>' + IDS.map(id => `<div class="rij"><b>${nm(id)}</b><button type="button" data-mem="${id}">▶</button><label><input type="checkbox" data-fout="${id}" ${fout.includes(id) ? 'checked' : ''}> klinkt fout</label></div>`).join('');
   $('luisterlijst').querySelectorAll('[data-kl]').forEach(b => b.addEventListener('click', () => {
-    const k = klankKeuze(); k[b.dataset.kl] = Number(b.dataset.n); try { localStorage.setItem('ludogo-klanken', JSON.stringify(k)); } catch (e) {}
+    const k = klankKeuze(); k[b.dataset.kl] = Number(b.dataset.n); try { localStorage.setItem('ludogo-klanken-2', JSON.stringify(k)); } catch (e) {}
     spreek(`k-${b.dataset.kl}-${b.dataset.n}`, MODEL.klankTekst[b.dataset.kl]); tekenLuisterlijst();
   }));
   $('luisterlijst').querySelectorAll('[data-mem]').forEach(b => b.addEventListener('click', () => spreek('mem-' + b.dataset.mem, `${DIEREN[b.dataset.mem].lw} ${nm(b.dataset.mem)}`)));
