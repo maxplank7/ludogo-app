@@ -61,13 +61,13 @@ button:focus-visible { outline: 4px solid var(--roos); outline-offset: 4px; }
 @keyframes draai { 0% { transform: rotateY(0); } 50% { transform: rotateY(90deg); } 100% { transform: rotateY(0); } }
 .getal .vijfrek { visibility: hidden; }
 .getal.telt .vijfrek { visibility: visible; }
-#start .logo { width: min(70vw, 560px); animation: none; }
+#start .logo { width: min(78vw, 720px); animation: none; }
 #start .logo.veer { animation: veer 2.4s ease-out; }
 @keyframes veer { 0% { transform: scale(1); } 8% { transform: scale(.94) translateY(6px); } 20% { transform: scale(1.06) translateY(-14px); } 30% { transform: scale(1); }
   42% { transform: scale(1.04) translateY(-8px); } 52% { transform: scale(1); } 62% { transform: scale(1.14) translateY(-22px) rotate(-2deg); } 78% { transform: scale(.98); } 100% { transform: scale(1); } }
 
 /* Start */
-#start { place-items: center; align-content: center; gap: 20px; text-align: center; }
+#start { place-items: center; align-content: center; gap: 48px; text-align: center; }
 #start img { width: min(42vh, 60vw); animation: wiebel 3s ease-in-out infinite; }
 
 /* Menu */
@@ -467,6 +467,49 @@ button:focus-visible { outline: 4px solid var(--roos); outline-offset: 4px; }
 .stopst i { font-style: normal; color: rgba(61,50,38,.18); } .stopst i.vol { color: #f5b301; }
 .stop.dicht .stopst { display: none; }
 .padludo { position: absolute; width: min(8cqw, 14cqh); translate: -50% -50%; z-index: 7; pointer-events: none; filter: drop-shadow(0 4px 2px rgba(0,0,0,.15)); }
+/* zijpaadjes: kleinere, paarse stops naast het pad */
+.stop.zij { --m: min(6.8cqw, 11.2cqh); border-color: #7f77dd; background: #eeedfe; display: grid; place-items: center; color: #3c3489; font: inherit; }
+.stop.zij.gedaan { border-color: #f5c542; }
+.stop.zij.dicht { background: #f1efe8; border-color: #d9d4ca; color: #a9a196; }
+.stop.zij b { font-size: calc(var(--m) * .28); font-weight: 600; line-height: 1; white-space: nowrap; }
+.stop.zij u { position: absolute; left: 50%; bottom: calc(100% + 3px); translate: -50% 0; text-decoration: none; background: #534ab7; color: #fff; border-radius: 99px; padding: 3px 9px; font-size: clamp(10px, 1.9cqh, 14px); font-weight: 600; white-space: nowrap; pointer-events: none; }
+.stop.zij.dicht u { background: #a9a196; }
+.stop.zij.wenk { animation: hint 1.4s ease-in-out infinite; }
+.zijlijn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.zijlijn path { fill: none; stroke: #7f77dd; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 9; vector-effect: non-scaling-stroke; }
+.zijlijn path.dicht { stroke: #c9c2b6; }
+.zij-vb { display: grid; place-items: center; height: 82%; aspect-ratio: 1; margin: auto; border-radius: 50%; background: #eeedfe; color: #3c3489; font-size: clamp(20px, 4.5vh, 40px); font-weight: 600; white-space: nowrap; }
+/* tel zelf */
+#t-veld .tz-dier { position: absolute; translate: -50% -50%; width: min(14cqw, 27cqh); min-width: 48px; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; transition: left .6s ease, top .6s ease, width .6s ease; touch-action: manipulation; }
+#t-veld .tz-dier img { position: static; translate: none; display: block; width: 100%; height: auto; pointer-events: none; }
+#t-veld .tz-dier.geteld { width: min(10cqw, 19cqh); min-width: 34px; cursor: default; }
+#t-veld .tz-dier.geteld img { animation: tz-hup .5s; }
+@keyframes tz-hup { 40% { transform: translateY(-16%) scale(1.1); } }
+.tz-plank { position: absolute; left: 12%; right: 12%; top: 57.5%; height: 41%; background: #fff; border-radius: 24px; box-shadow: 0 6px 0 rgba(61,50,38,.08); transition: top .6s ease, height .6s ease; }
+#t-veld.alles .tz-plank { top: 18%; height: 64%; }
+.tz-wolk { position: absolute; right: 1.5%; top: 76%; translate: 0 -50%; width: min(9.5cqw, 24cqh); aspect-ratio: 1; border-radius: 50%; background: #fff; color: var(--roos); display: grid; place-items: center; font-size: min(5.5cqw, 14cqh); font-weight: 600; box-shadow: 0 5px 0 rgba(61,50,38,.12); opacity: 0; transition: opacity .2s; z-index: 3; }
+.tz-wolk.aan { opacity: 1; }
+/* tel verder */
+.tv-trede { position: absolute; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 2cqh 0; background: #fff; border-radius: 18px 18px 8px 8px; box-shadow: 0 6px 0 rgba(61,50,38,.08); }
+.tv-trede b { font-size: min(7cqw, 13cqh); line-height: 1; font-weight: 600; color: #501873; }
+.tv-trede.vraag { background: rgba(255,255,255,.4); box-shadow: none; outline: 4px dashed var(--roos); outline-offset: -4px; }
+.tv-trede.vraag b { color: var(--roos); }
+.gb.tv-gb { width: min(calc(var(--k) * 2.7cqw), calc(var(--k) * 4.6cqh)); gap: min(.6cqw, 1cqh); }
+.gb.tv-gb i { border-width: 0; background: #2fb3a0; }
+#t-veld img.tv-ludo { position: absolute; translate: -50% -97%; width: min(11cqw, 21cqh); height: auto; z-index: 3; pointer-events: none; transition: left .55s ease, top .55s ease; }
+#t-veld img.tv-ludo.spring { animation: tv-spring .55s ease; }
+@keyframes tv-spring { 45% { transform: translateY(-28%) scale(1.08); } }
+/* nog evenveel? */
+#t-veld img.ev-dier { position: absolute; translate: -50% -50%; height: auto; transition: left 1.3s ease, opacity 1.3s ease; z-index: 2; }
+#t-veld img.ev-dier.gaat { opacity: 0; }
+#t-veld img.ev-dier.alleen { animation: ev-pols .9s ease-in-out infinite; }
+@keyframes ev-pols { 50% { scale: 1.18; } }
+.ev-lijn { position: absolute; top: 42%; height: 16%; width: 7px; translate: -50% 0; border-radius: 9px; background: var(--roos); opacity: .75; transform-origin: top; animation: ev-lijn .4s ease; }
+@keyframes ev-lijn { from { transform: scaleY(0); } }
+#t-getallen.janee .getal:not(.telt) { width: clamp(130px, 24vh, 210px); aspect-ratio: auto; height: clamp(72px, 13vh, 116px); border-radius: 999px; flex-direction: row; gap: 12px; }
+#t-getallen.janee .getal i { font-style: normal; font-size: clamp(34px, 6vh, 56px); line-height: 1; color: #e2445f; }
+#t-getallen.janee .getal[data-n="ja"] i { color: #17a84f; }
+#t-getallen.janee .getal:not(.telt) b { font-size: clamp(28px, 5vh, 46px); }
 .stopblad, .zoneblad { position: relative; background: #fff; border-radius: 28px; padding: 22px 28px 26px; width: min(560px, 90vw); text-align: center; box-shadow: 0 12px 0 var(--weide); display: grid; gap: 12px; justify-items: center; }
 .stopblad .sluit { position: absolute; right: 12px; top: 12px; }
 .stopkop { display: flex; align-items: center; gap: 14px; text-align: left; }
@@ -698,6 +741,18 @@ span.zt-ludo { height: 92%; aspect-ratio: .8; }
   .ludokaart .pot { font-size: 20px; }
   .ouderknop { padding: 8px 10px; min-height: 44px; } .ouderknop span { display: none; }
   .pad { margin: 8px 0; }
+}
+
+/* tablet staand (16/12, keuze C): Ludo wordt een balk bovenaan, de kaart krijgt de rest */
+@media (orientation: portrait) and (min-width: 701px) {
+  #menu { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; padding: 0 16px; }
+  .zijbalk { flex-direction: row; border-radius: 0 0 40px 40px; padding: 14px 18px; gap: 16px; margin: 0 -16px; }
+  .zijbalk #menu-logo { width: clamp(150px, 22vw, 200px); flex: none; }
+  .ludokaart { flex-direction: row; justify-content: center; padding: 8px 20px; gap: 18px; min-width: 0; height: clamp(110px, 11vh, 150px); }
+  .ludokaart .zij-ludo, .zij-ludo { flex: 0 0 auto; height: 100%; width: auto; max-height: none; }
+  .zijbalk .ballon { display: none; }
+  .zijbalk .ouderknop { flex: none; }
+  .zijbalk .naar-ludo { white-space: nowrap; }
 }
 
 /* ===== Layouts 12/11 (keuzes van het canvas) ===== */
@@ -964,8 +1019,7 @@ body.feest-aan .w-confetti { display: block; }
 <body>
 
 <section id="start" class="scherm actief" aria-label="Start">
-  <img class="logo" src="logo.webp" alt="Ludogo">
-  <img class="ludo-leeft h-ludo-voren" src="ludo/ludo-voren.webp" alt="Ludo" style="width:min(34vh,50vw)">
+  <img class="logo" src="logo.webp" alt="LudoGo">
   <button id="speel" class="grote-knop" type="button">
     <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
     Spelen
@@ -975,7 +1029,7 @@ body.feest-aan .w-confetti { display: block; }
 
 <section id="menu" class="scherm" aria-label="Kies een spel">
   <aside class="zijbalk">
-    <img id="menu-logo" src="logo.webp" alt="Ludogo" draggable="false">
+    <img id="menu-logo" src="logo.webp" alt="LudoGo" draggable="false">
     <button class="ludokaart" id="naar-ludo" type="button" aria-label="Naar Ludo">
       <span class="ballon">Kom je spelen?</span>
       <img class="zij-ludo ludo-leeft" id="zij-ludo" src="ludo/ludo-zwaai.webp" alt="">
@@ -1224,7 +1278,7 @@ const OPDRACHTEN = [
 ];
 
 // Sleep en plaats: vaste zinnen (zo kan de stem ze vooraf inspreken)
-const VERHALEN = [{"id": "v01", "niveau": 1, "titel": "Ludo gaat slapen", "einde": "slaap", "start": [{"id": "hok", "x": 75}], "stappen": [{"id": "v01a", "ding": "mand", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Zet de mand naast het hok."}, {"id": "v01b", "ding": "ludo", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg Ludo in de mand."}]}, {"id": "v02", "niveau": 1, "titel": "Ludo heeft honger", "einde": "eet", "start": [{"id": "kussen", "x": 45}], "stappen": [{"id": "v02a", "ding": "koekje", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg het koekje op het kussen."}, {"id": "v02b", "ding": "ludo", "rel": "naast", "ref": "kussen", "ref2": null, "tekst": "Zet Ludo naast het kussen."}]}, {"id": "v03", "niveau": 1, "titel": "Speeltijd", "einde": "speel", "start": [{"id": "tapijt", "x": 45}], "stappen": [{"id": "v03a", "ding": "bal", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Leg de bal op het tapijt."}, {"id": "v03b", "ding": "ludo", "rel": "naast", "ref": "bal", "ref2": null, "tekst": "Zet Ludo naast de bal."}]}, {"id": "v04", "niveau": 1, "titel": "Opruimen", "einde": "hoera", "start": [{"id": "mand", "x": 30}, {"id": "plant", "x": 78}], "stappen": [{"id": "v04a", "ding": "knuffel", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg de knuffel in de mand."}, {"id": "v04b", "ding": "mand", "rel": "naast", "ref": "plant", "ref2": null, "tekst": "Zet de mand naast de plant."}]}, {"id": "v05", "niveau": 2, "titel": "Verstoppertje", "einde": "hoera", "start": [{"id": "tapijt", "x": 50}], "stappen": [{"id": "v05a", "ding": "hok", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Zet het hok op het tapijt."}, {"id": "v05b", "ding": "ludo", "rel": "achter", "ref": "hok", "ref2": null, "tekst": "Verstop Ludo achter het hok."}, {"id": "v05c", "ding": "bal", "rel": "voor", "ref": "hok", "ref2": null, "tekst": "Leg de bal voor het hok."}]}, {"id": "v06", "niveau": 2, "titel": "Picknick", "einde": "eet", "start": [{"id": "plant", "x": 80}], "stappen": [{"id": "v06a", "ding": "tapijt", "rel": "naast", "ref": "plant", "ref2": null, "tekst": "Leg het tapijt naast de plant."}, {"id": "v06b", "ding": "appel", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Leg de appel op het tapijt."}, {"id": "v06d", "ding": "ludo", "rel": "naast", "ref": "appel", "ref2": null, "tekst": "Zet Ludo naast de appel."}]}, {"id": "v07", "niveau": 2, "titel": "Het regent", "einde": "slaap", "start": [{"id": "hok", "x": 62}], "stappen": [{"id": "v07a", "ding": "lampje", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Zet de lamp naast het hok."}, {"id": "v07b", "ding": "ludo", "rel": "in", "ref": "hok", "ref2": null, "tekst": "Zet Ludo in het hok."}, {"id": "v07c", "ding": "knuffel", "rel": "voor", "ref": "hok", "ref2": null, "tekst": "Leg de knuffel voor het hok."}]}, {"id": "v08", "niveau": 2, "titel": "Feestje", "einde": "hoera", "start": [{"id": "kussen", "x": 40}], "stappen": [{"id": "v08a", "ding": "taart", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg de taart op het kussen."}, {"id": "v08b", "ding": "lampje", "rel": "achter", "ref": "kussen", "ref2": null, "tekst": "Zet de lamp achter het kussen."}, {"id": "v08e", "ding": "vlieger", "rel": "naast", "ref": "kussen", "ref2": null, "tekst": "Leg de vlieger naast het kussen."}]}, {"id": "v09", "niveau": 3, "titel": "Slaapplekje", "einde": "slaap", "start": [{"id": "hok", "x": 22}, {"id": "plant", "x": 82}], "stappen": [{"id": "v09a", "ding": "mand", "rel": "tussen", "ref": "hok", "ref2": "plant", "tekst": "Zet de mand tussen het hok en de plant."}, {"id": "v09b", "ding": "kussen", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg het kussen in de mand."}, {"id": "v09c", "ding": "ludo", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg Ludo op het kussen."}]}, {"id": "v13", "niveau": 3, "titel": "Pepertje zoeken", "einde": "eet", "start": [{"id": "kussen", "x": 30}, {"id": "lampje", "x": 18}, {"id": "hok", "x": 80}], "stappen": [{"id": "v13a", "ding": "pepertje", "rel": "onder", "ref": "kussen", "ref2": null, "tekst": "Leg het pepertje onder het kussen."}, {"id": "v10b", "ding": "ludo", "rel": "tussen", "ref": "lampje", "ref2": "hok", "tekst": "Zet Ludo tussen de lamp en het hok."}, {"id": "v10c", "ding": "bal", "rel": "voor", "ref": "ludo", "ref2": null, "tekst": "Leg de bal voor Ludo."}]}, {"id": "v14", "niveau": 3, "titel": "Blokken opruimen", "einde": "speel", "start": [{"id": "mand", "x": 36}, {"id": "bal", "x": 82}], "stappen": [{"id": "v11a", "ding": "plant", "rel": "achter", "ref": "mand", "ref2": null, "tekst": "Zet de plant achter de mand."}, {"id": "v14b", "ding": "blokken", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg de blokken in de mand."}, {"id": "v11c", "ding": "ludo", "rel": "tussen", "ref": "mand", "ref2": "bal", "tekst": "Zet Ludo tussen de mand en de bal."}]}, {"id": "v12", "niveau": 3, "titel": "Gezellig", "einde": "hoera", "start": [{"id": "hok", "x": 72}], "stappen": [{"id": "v12d", "ding": "tapijt", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Leg het tapijt naast het hok."}, {"id": "v12b", "ding": "lampje", "rel": "naast", "ref": "tapijt", "ref2": null, "tekst": "Zet de lamp naast het tapijt."}, {"id": "v12c", "ding": "knuffel", "rel": "tussen", "ref": "lampje", "ref2": "hok", "tekst": "Leg de knuffel tussen de lamp en het hok."}]}];
+const VERHALEN = [{"id": "v01", "niveau": 1, "titel": "Ludo gaat slapen", "einde": "slaap", "start": [{"id": "hok", "x": 75}], "stappen": [{"id": "v01a", "ding": "mand", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Zet de mand naast het hok."}, {"id": "v01b", "ding": "ludo", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg Ludo in de mand."}]}, {"id": "v02", "niveau": 1, "titel": "Ludo heeft honger", "einde": "eet", "start": [{"id": "kussen", "x": 45}], "stappen": [{"id": "v02a", "ding": "koekje", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg het koekje op het kussen."}, {"id": "v02b", "ding": "ludo", "rel": "naast", "ref": "kussen", "ref2": null, "tekst": "Zet Ludo naast het kussen."}]}, {"id": "v03", "niveau": 1, "titel": "Speeltijd", "einde": "speel", "start": [{"id": "tapijt", "x": 45}], "stappen": [{"id": "v03a", "ding": "bal", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Leg de bal op het tapijt."}, {"id": "v03b", "ding": "ludo", "rel": "naast", "ref": "bal", "ref2": null, "tekst": "Zet Ludo naast de bal."}]}, {"id": "v04", "niveau": 1, "titel": "Opruimen", "einde": "hoera", "start": [{"id": "mand", "x": 30}, {"id": "plant", "x": 78}], "stappen": [{"id": "v04a", "ding": "knuffel", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg de knuffel in de mand."}, {"id": "v04b", "ding": "mand", "rel": "naast", "ref": "plant", "ref2": null, "tekst": "Zet de mand naast de plant."}]}, {"id": "v05", "niveau": 2, "titel": "Verstoppertje", "einde": "hoera", "start": [{"id": "tapijt", "x": 50}], "stappen": [{"id": "v05a", "ding": "hok", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Zet het hok op het tapijt."}, {"id": "v05b", "ding": "ludo", "rel": "achter", "ref": "hok", "ref2": null, "tekst": "Verstop Ludo achter het hok."}, {"id": "v05c", "ding": "bal", "rel": "voor", "ref": "hok", "ref2": null, "tekst": "Leg de bal voor het hok."}]}, {"id": "v06", "niveau": 2, "titel": "Picknick", "einde": "eet", "start": [{"id": "plant", "x": 80}], "stappen": [{"id": "v06a", "ding": "tapijt", "rel": "naast", "ref": "plant", "ref2": null, "tekst": "Leg het tapijt naast de plant."}, {"id": "v06b", "ding": "appel", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Leg de appel op het tapijt."}, {"id": "v06d", "ding": "ludo", "rel": "naast", "ref": "appel", "ref2": null, "tekst": "Zet Ludo naast de appel."}]}, {"id": "v07", "niveau": 2, "titel": "Het regent", "einde": "slaap", "start": [{"id": "hok", "x": 62}], "stappen": [{"id": "v07a", "ding": "lampje", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Zet de lamp naast het hok."}, {"id": "v07b", "ding": "ludo", "rel": "in", "ref": "hok", "ref2": null, "tekst": "Zet Ludo in het hok."}, {"id": "v07c", "ding": "knuffel", "rel": "voor", "ref": "hok", "ref2": null, "tekst": "Leg de knuffel voor het hok."}]}, {"id": "v08", "niveau": 2, "titel": "Feestje", "einde": "hoera", "start": [{"id": "kussen", "x": 40}], "stappen": [{"id": "v08a", "ding": "taart", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg de taart op het kussen."}, {"id": "v08b", "ding": "lampje", "rel": "achter", "ref": "kussen", "ref2": null, "tekst": "Zet de lamp achter het kussen."}, {"id": "v08e", "ding": "vlieger", "rel": "naast", "ref": "kussen", "ref2": null, "tekst": "Leg de vlieger naast het kussen."}]}, {"id": "v09", "niveau": 3, "titel": "Slaapplekje", "einde": "slaap", "start": [{"id": "hok", "x": 22}, {"id": "plant", "x": 82}], "stappen": [{"id": "v09a", "ding": "mand", "rel": "tussen", "ref": "hok", "ref2": "plant", "tekst": "Zet de mand tussen het hok en de plant."}, {"id": "v09b", "ding": "kussen", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg het kussen in de mand."}, {"id": "v09c", "ding": "ludo", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Leg Ludo op het kussen."}]}, {"id": "v13", "niveau": 3, "titel": "Pepertje zoeken", "einde": "eet", "start": [{"id": "kussen", "x": 30}, {"id": "lampje", "x": 18}, {"id": "hok", "x": 80}], "stappen": [{"id": "v13a", "ding": "pepertje", "rel": "onder", "ref": "kussen", "ref2": null, "tekst": "Leg het pepertje onder het kussen."}, {"id": "v10b", "ding": "ludo", "rel": "tussen", "ref": "lampje", "ref2": "hok", "tekst": "Zet Ludo tussen de lamp en het hok."}, {"id": "v10c", "ding": "bal", "rel": "voor", "ref": "ludo", "ref2": null, "tekst": "Leg de bal voor Ludo."}]}, {"id": "v14", "niveau": 3, "titel": "Blokken opruimen", "einde": "speel", "start": [{"id": "mand", "x": 36}, {"id": "bal", "x": 82}], "stappen": [{"id": "v11a", "ding": "plant", "rel": "achter", "ref": "mand", "ref2": null, "tekst": "Zet de plant achter de mand."}, {"id": "v14b", "ding": "blokken", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Leg de blokken in de mand."}, {"id": "v11c", "ding": "ludo", "rel": "tussen", "ref": "mand", "ref2": "bal", "tekst": "Zet Ludo tussen de mand en de bal."}]}, {"id": "v12", "niveau": 3, "titel": "Gezellig", "einde": "hoera", "start": [{"id": "hok", "x": 72}], "stappen": [{"id": "v12d", "ding": "tapijt", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Leg het tapijt naast het hok."}, {"id": "v12b", "ding": "lampje", "rel": "naast", "ref": "tapijt", "ref2": null, "tekst": "Zet de lamp naast het tapijt."}, {"id": "v12c", "ding": "knuffel", "rel": "tussen", "ref": "lampje", "ref2": "hok", "tekst": "Leg de knuffel tussen de lamp en het hok."}]}, {"id": "v15", "niveau": 4, "titel": "Ludo is jarig", "einde": "eet", "start": [{"id": "hok", "x": 78}], "stappen": [{"id": "v15a", "ding": "tapijt", "rel": "naast", "ref": "hok", "ref2": null, "tekst": "Vandaag is Ludo jarig. Leg het tapijt naast het hok."}, {"id": "v15b", "ding": "taart", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "De taart is klaar! Zet de taart op het tapijt."}, {"id": "v15c", "ding": "trein", "rel": "voor", "ref": "hok", "ref2": null, "tekst": "Hij krijgt een cadeau. Leg de trein voor het hok."}, {"id": "v15d", "ding": "ludo", "rel": "naast", "ref": "taart", "ref2": null, "tekst": "Smullen maar! Zet Ludo naast de taart."}]}, {"id": "v16", "niveau": 4, "titel": "Ludo is ziek", "einde": "slaap", "start": [{"id": "mand", "x": 40}, {"id": "plant", "x": 84}], "stappen": [{"id": "v16a", "ding": "ludo", "rel": "in", "ref": "mand", "ref2": null, "tekst": "Ludo is ziek. Leg Ludo in de mand."}, {"id": "v16b", "ding": "boekje", "rel": "voor", "ref": "mand", "ref2": null, "tekst": "Hij wil lezen. Leg het boekje voor de mand."}, {"id": "v16c", "ding": "peer", "rel": "tussen", "ref": "mand", "ref2": "plant", "tekst": "Een peer maakt hem beter. Leg de peer tussen de mand en de plant."}, {"id": "v16d", "ding": "lampje", "rel": "achter", "ref": "mand", "ref2": null, "tekst": "Het wordt donker. Zet de lamp achter de mand."}]}, {"id": "v17", "niveau": 4, "titel": "Ludo bouwt een kamp", "einde": "speel", "start": [{"id": "plant", "x": 12}, {"id": "hok", "x": 84}], "stappen": [{"id": "v17a", "ding": "tapijt", "rel": "tussen", "ref": "plant", "ref2": "hok", "tekst": "Ludo bouwt een kamp. Leg het tapijt tussen de plant en het hok."}, {"id": "v17b", "ding": "kussen", "rel": "op", "ref": "tapijt", "ref2": null, "tekst": "Hij wil zacht zitten. Leg het kussen op het tapijt."}, {"id": "v17c", "ding": "sokken", "rel": "naast", "ref": "kussen", "ref2": null, "tekst": "Hij heeft koude voeten. Leg de sokken naast het kussen."}, {"id": "v17d", "ding": "ludo", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Het kamp is klaar! Zet Ludo op het kussen."}]}, {"id": "v18", "niveau": 4, "titel": "Oma komt op bezoek", "einde": "hoera", "start": [{"id": "doos", "x": 22}, {"id": "kussen", "x": 78}], "stappen": [{"id": "v18a", "ding": "blokken", "rel": "in", "ref": "doos", "ref2": null, "tekst": "Oma komt, opruimen! Leg de blokken in de doos."}, {"id": "v18b", "ding": "bal", "rel": "achter", "ref": "doos", "ref2": null, "tekst": "De bal ligt in de weg. Leg de bal achter de doos."}, {"id": "v18c", "ding": "koekje", "rel": "op", "ref": "kussen", "ref2": null, "tekst": "Oma houdt van koekjes. Leg het koekje op het kussen."}, {"id": "v18d", "ding": "ludo", "rel": "tussen", "ref": "doos", "ref2": "kussen", "tekst": "Ding dong! Zet Ludo tussen de doos en het kussen."}]}];
 const ZINNEN = [
   { id: 's-01', niveau: 1, rel: 'op', a: 'eend', b: 'schaap', tekst: 'Zet de eend op het schaap.' },
   { id: 's-02', niveau: 1, rel: 'op', a: 'vogel', b: 'kat', tekst: 'Zet de vogel op de kat.' },
@@ -1273,7 +1327,7 @@ const KLANKEN = [
   { id: 'b-03', tekst: 'Welk dier begint met k?', doel: 'kat' },
 ];
 
-// ===== LudoGo inhoudsmodel: gedeeld door het prototype en Ludogo.gs (zelfde code) =====
+// ===== LudoGo inhoudsmodel: identiek in prototype/index.html en model/model.js =====
 var MODEL = {
   dieren: {
     hond: { lw: 'de', mv: 'honden', klank: 'h', grootte: 5 },   kat: { lw: 'de', mv: 'katten', klank: 'k', grootte: 4 },
@@ -1306,13 +1360,17 @@ var MODEL = {
     { id: 'strepen', ja_: 'heeft strepen', nee_: 'heeft geen strepen', ja: ['zebra'], nee: ['hond', 'koe', 'paard', 'varken', 'schaap', 'kip', 'eend', 'muis', 'aap', 'olifant', 'ezel', 'leeuw', 'giraf', 'pinguin', 'nijlpaard', 'vis', 'konijn'] },
     { id: 'groot', ja_: 'is heel groot', nee_: 'is niet groot', ja: ['koe', 'paard', 'olifant', 'giraf', 'nijlpaard'], nee: ['muis', 'vogel', 'vis', 'egel', 'kip', 'konijn', 'eend', 'kat', 'pinguin'] }
   ],
-  // raadsels: groter dan de eerste, kleiner dan de tweede
-  raadsels: [['muis', 'kat'], ['vogel', 'hond'], ['kat', 'koe'], ['egel', 'paard'], ['kip', 'olifant'], ['hond', 'olifant'], ['schaap', 'giraf'], ['pinguin', 'ezel']],
+  // raadsels: groter dan de eerste, kleiner dan de tweede; derde = dieren die te twijfelachtig zijn (nooit goed, nooit fout)
+  raadsels: [['muis', 'kat', ['vis', 'vogel', 'pinguin']], ['vogel', 'hond'], ['kat', 'koe', ['ezel']], ['egel', 'paard', ['ezel']], ['kip', 'olifant'], ['hond', 'olifant', ['schaap']], ['schaap', 'olifant', ['giraf']]],
   klankTekst: { h: 'hhh', k: 'k', v: 'vvv', ee: 'eee', p: 'p', s: 'sss', m: 'mmm', aa: 'aaa', o: 'ooo', g: 'ggg', z: 'zzz', n: 'nnn', b: 'b', t: 't', l: 'lll', f: 'fff', a: 'a' },
   letter: { h: 'h', k: 'k', v: 'v', ee: 'e', p: 'p', s: 's', m: 'm', aa: 'a', o: 'o', g: 'g', z: 'z', n: 'n', b: 'b', t: 't', l: 'l', f: 'f', a: 'a' },
   rijm: {                       // alleen woorden waarvan we een beeld hebben (dier of ding van Ludo)
-    ja: [['aap', 'schaap'], ['paard', 'taart'], ['plant', 'olifant'], ['mand', 'plant'], ['mand', 'olifant']],
-    nee: [['muis', 'kat'], ['bal', 'vis'], ['kip', 'mand'], ['koe', 'taart'], ['paard', 'vis'], ['schaap', 'hok'], ['egel', 'bal'], ['plant', 'koe']]
+    ja: [['aap', 'schaap'], ['paard', 'taart'], ['plant', 'olifant'], ['mand', 'plant'], ['mand', 'olifant'],
+         ['muis', 'huis'], ['konijn', 'trein'], ['koekje', 'boekje'], ['blokken', 'sokken'], ['mand', 'hand'],
+         ['kat', 'bad'], ['beer', 'peer'], ['maan', 'kraan'], ['sok', 'klok'], ['roos', 'doos']],
+    nee: [['muis', 'kat'], ['bal', 'vis'], ['kip', 'mand'], ['koe', 'taart'], ['paard', 'vis'], ['schaap', 'hok'], ['egel', 'bal'], ['plant', 'koe'],
+          ['huis', 'beer'], ['trein', 'peer'], ['boekje', 'sok'], ['sokken', 'hand'], ['bad', 'maan'],
+          ['klok', 'muis'], ['kraan', 'koekje'], ['roos', 'konijn'], ['doos', 'blokken'], ['mand', 'beer']]
   },
 
   rang: ['eerst', 'als tweede', 'als derde', 'als vierde', 'als laatste']
@@ -1349,7 +1407,7 @@ function tweeKenmerken() {
 }
 function raadselVragen() {
   return MODEL.raadsels.map(function (p) {
-    var x = p[0], y = p[1], gx = MODEL.dieren[x].grootte, gy = MODEL.dieren[y].grootte, ids = Object.keys(MODEL.dieren);
+    var x = p[0], y = p[1], gx = MODEL.dieren[x].grootte, gy = MODEL.dieren[y].grootte, ids = Object.keys(MODEL.dieren).filter(function (d) { return (p[2] || []).indexOf(d) < 0; });
     return { x: x, y: y, tekst: 'Welk dier is groter dan ' + lwVan(x) + ' ' + naamDier(x) + ', maar kleiner dan ' + lwVan(y) + ' ' + naamDier(y) + '?',
       doelen: ids.filter(function (d) { var g = MODEL.dieren[d].grootte; return g > gx && g < gy; }),
       afleiders: ids.filter(function (d) { var g = MODEL.dieren[d].grootte; return d !== x && d !== y && (g < gx || g > gy) && d !== 'vis'; }) };
@@ -1382,6 +1440,10 @@ function alleZinnen() {
   voeg('Hoeveel?: drie eraf', 4, 'Er gaan er drie weg. Hoeveel zijn er nu?');
   for (var n = 1; n <= 9; n++) voeg('Hoeveel?: getal erna', 3, 'Welk getal komt na ' + n + '?');
   for (var m = 2; m <= 10; m++) voeg('Hoeveel?: getal ervoor', 3, 'Welk getal komt voor ' + m + '?');
+  voeg('Tel zelf: opdracht', 1, 'Tik elk dier aan en tel mee.');
+  voeg('Tel verder: opdracht', 1, 'Tel maar verder.');
+  voeg('Tel verder: opdracht', 4, 'Tel maar terug.');
+  ['Kijk goed. Elk dier heeft een vriendje.', 'Heeft elk dier nog een vriendje?', 'Ja, het zijn er nog evenveel!', 'Nee, er is er eentje weggelopen.'].forEach(function (t) { voeg('Nog evenveel?', 1, t); });
   MODEL.rang.forEach(function (r) { voeg('Op een rij: rangtelwoord', 1, 'Welk dier staat ' + r + '?'); });
   var gezien = {}; return z.filter(function (x) { if (gezien[x.id]) return false; gezien[x.id] = 1; return true; });
 }
@@ -1395,7 +1457,7 @@ const SPELLEN = [
   { id: 'rij',      naam: 'Op een rij',     domein: 'getalbegrip' },
   { id: 'sleep',    naam: 'Sleep en plaats', domein: 'luistervaardigheid' },
 ];
-const naamVan = id => SPELLEN.find(s => s.id === id).naam;
+const naamVan = id => (SPELLEN.find(s => s.id === id) || ZIJPADEN.find(z => z.spel === id)).naam;
 const GETALWOORD = ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
 
 /* ---------------- geluid ---------------- */
@@ -1700,7 +1762,7 @@ function spelKlaar() {
   // wat komt er nu? de volgende stop op het pad (minstens 1 ster is genoeg om door te gaan)
   const dicht = $('feest-dicht'); dicht.hidden = true;
   const hier = huidigeStop;
-  let volgende = hier && STOPS[hier.i + 1];
+  let volgende = hier && (zijNa(hier) || STOPS[hier.i + 1]);
   if (volgende && !stopOpen(volgende)) volgende = volgendeStop();
   let actie, beeld, tekst, stem;
   if (volgende && (volgende.ronde !== hier.ronde || volgende.tocht !== hier.tocht)) {   // nieuwe zone of de Grote tocht: eerst naar de kaart
@@ -1712,8 +1774,8 @@ function spelKlaar() {
   } else if (volgende) {
     const naam = DIERNAAM[volgende.dier] || volgende.dier;
     actie = () => speelStop(volgende);
-    beeld = dierImg(volgende.dier) + `<span class="fh-logo">${LOGOS[volgende.spel] || ''}</span>`;
-    tekst = `Naar ${lwVan(volgende.dier)} ${naam}<small>${naamVan(volgende.spel)}</small>`;
+    beeld = volgende.zij ? `<b class="zij-vb">${volgende.icoon}</b>` : dierImg(volgende.dier) + `<span class="fh-logo">${LOGOS[volgende.spel] || ''}</span>`;
+    tekst = volgende.zij ? `Naar het zijpaadje<small>${volgende.naam}</small>` : `Naar ${lwVan(volgende.dier)} ${naam}<small>${naamVan(volgende.spel)}</small>`;
     stem = () => ludoZeg('verder');
   } else {
     actie = naarMenu;
@@ -1785,7 +1847,8 @@ function startSpel(id) {
 }
 function startNiveau(n) {
   stopAlles(); huidigNiveau = n; niveauStart = sessie[kindNr].length;
-  ({ luister: startLuister, tel: startTel, klank: startKlank, memory: startMemory, meer: startMeer, rij: startRij, sleep: startSleep })[huidigSpel](n);
+  ({ luister: startLuister, tel: startTel, klank: startKlank, memory: startMemory, meer: startMeer, rij: startRij, sleep: startSleep,
+     ...Object.fromEntries(ZIJPADEN.filter(z => z.start).map(z => [z.spel, z.start])) })[huidigSpel](n);
 }
 
 /* ---------------- keuzespellen (luister, opdracht, klank) ---------------- */
@@ -1928,9 +1991,14 @@ function tikKeuze(kaart, id) {
 const LUISTER_VRAGEN = 6;
 function startLuister(niv) {
   const [min, maxBand] = BANDEN[niv], k = klas();
-  const max = k === null ? maxBand : Math.min(maxBand, Math.max(min, KLAS_PLAFOND[k]));
-  const start = k === null ? min : Math.max(min, Math.min(max, KLAS_START[k]));
-  startKeuzespel(new Array(LUISTER_VRAGEN), naamVan('luister'), true, false, { maak: luisterVraag, vier: niv === 4, ladder: { trede: start, min, max, reeks: 0 } });
+  let ladder = { trede: min, min, max: maxBand, reeks: 0 };
+  if (k !== null) {
+    const plafond = KLAS_PLAFOND[k];
+    // band begint op of boven het plafond (kaartstops, Grote tocht): 3 treden tot het plafond, zodat de ladder kan zakken
+    if (min >= plafond) ladder = { ...ladder, trede: plafond - 1, min: plafond - 2, max: plafond };
+    else { ladder.max = Math.min(maxBand, plafond); ladder.trede = Math.max(min, Math.min(ladder.max, KLAS_START[k])); }
+  }
+  startKeuzespel(new Array(LUISTER_VRAGEN), naamVan('luister'), true, false, { maak: luisterVraag, vier: niv === 4, ladder });
 }
 function ladderStap(eerste, fouten) {
   const l = kv.ladder;
@@ -1981,12 +2049,13 @@ function maakTrede(t) {
     const doel = kies(k.nee, 1)[0], tekst = `Welk dier ${k.nee_}?`;
     return { sleutel: slugZin(tekst), tekst, doel: [doel], draai: true, keuzes: schud([doel, ...kies(k.ja, 2)]), item: tekst };
   }
-  if (t === 8) {                                                  // beginklank
-    const doel = kies(ids, 1)[0], kl = MODEL.dieren[doel].klank;
-    const anderen = kies(ids.filter(x => MODEL.dieren[x].klank !== kl), 2);
-    if (new Set(anderen.map(x => MODEL.dieren[x].klank)).size < 2) return null;
+  if (t === 8) {                                                  // beginklank, met de letter erbij
+    const ids8 = ids.filter(x => letterKlopt(MODEL.dieren[x].klank));
+    const doel = kies(ids8, 1)[0], kl = MODEL.dieren[doel].klank;
+    const een = kies(ids8.filter(x => MODEL.dieren[x].klank !== kl), 1)[0];
+    const anderen = [een, kies(ids8.filter(x => ![kl, MODEL.dieren[een].klank].includes(MODEL.dieren[x].klank)), 1)[0]];
     const tekst = `Welk dier begint met ${MODEL.klankTekst[kl]}?`;
-    const pool = ids.filter(x => MODEL.letter[MODEL.dieren[x].klank] !== MODEL.letter[kl] && !anderen.some(a => MODEL.dieren[a].klank === MODEL.dieren[x].klank));
+    const pool = ids8.filter(x => MODEL.letter[MODEL.dieren[x].klank] !== MODEL.letter[kl] && !anderen.some(a => MODEL.dieren[a].klank === MODEL.dieren[x].klank));
     return { sleutel: slugZin(tekst), tekst, doel: [doel], draai: true, keuzes: schud([doel, ...anderen]), item: tekst + ' (' + doel + ')', pool, woord: MODEL.letter[kl], lees: true, klank: kl, begin: 'Welk dier begint met' };
   }
   if (t === 9) {                                                  // woord lezen: geen stem voor het woord zelf
@@ -1997,10 +2066,12 @@ function maakTrede(t) {
   return { sleutel: slugZin(q.tekst), tekst: q.tekst, doel: [doel], draai: true, keuzes: schud([doel, ...kies(q.afleiders, 2)]), item: q.tekst + ' (' + doel + ')', pool: q.afleiders };
 }
 /* ---------------- klanken: rijm, beginklank, letter ---------------- */
+// Lange aa en ee (aap, eend, egel, ezel) klinken niet als de losse letter a of e: die woorden komen niet in oefeningen die klank aan letter koppelen (16/12).
+const letterKlopt = kl => kl !== 'aa' && kl !== 'ee';
 const KLANK_VRAGEN = 5;
-const RIJM_AUDIO = new Set(["o-rijmen-deze-woorden-aap-schaap", "o-rijmen-deze-woorden-bal-vis", "o-rijmen-deze-woorden-egel-bal", "o-rijmen-deze-woorden-kip-mand", "o-rijmen-deze-woorden-koe-taart", "o-rijmen-deze-woorden-mand-olifant", "o-rijmen-deze-woorden-mand-plant", "o-rijmen-deze-woorden-muis-kat", "o-rijmen-deze-woorden-paard-taart", "o-rijmen-deze-woorden-paard-vis", "o-rijmen-deze-woorden-plant-koe", "o-rijmen-deze-woorden-plant-olifant", "o-rijmen-deze-woorden-schaap-hok"]);
+const RIJM_AUDIO = new Set(["o-rijmen-deze-woorden-aap-schaap", "o-rijmen-deze-woorden-bad-maan", "o-rijmen-deze-woorden-bal-vis", "o-rijmen-deze-woorden-beer-peer", "o-rijmen-deze-woorden-blokken-sokken", "o-rijmen-deze-woorden-boekje-sok", "o-rijmen-deze-woorden-doos-blokken", "o-rijmen-deze-woorden-egel-bal", "o-rijmen-deze-woorden-huis-beer", "o-rijmen-deze-woorden-kat-bad", "o-rijmen-deze-woorden-kip-mand", "o-rijmen-deze-woorden-klok-muis", "o-rijmen-deze-woorden-koe-taart", "o-rijmen-deze-woorden-koekje-boekje", "o-rijmen-deze-woorden-konijn-trein", "o-rijmen-deze-woorden-kraan-koekje", "o-rijmen-deze-woorden-maan-kraan", "o-rijmen-deze-woorden-mand-beer", "o-rijmen-deze-woorden-mand-hand", "o-rijmen-deze-woorden-mand-olifant", "o-rijmen-deze-woorden-mand-plant", "o-rijmen-deze-woorden-muis-huis", "o-rijmen-deze-woorden-muis-kat", "o-rijmen-deze-woorden-paard-taart", "o-rijmen-deze-woorden-paard-vis", "o-rijmen-deze-woorden-plant-koe", "o-rijmen-deze-woorden-plant-olifant", "o-rijmen-deze-woorden-roos-doos", "o-rijmen-deze-woorden-roos-konijn", "o-rijmen-deze-woorden-schaap-hok", "o-rijmen-deze-woorden-sok-klok", "o-rijmen-deze-woorden-sokken-hand", "o-rijmen-deze-woorden-trein-peer"]);
 // rijm: wanneer woord 1 en woord 2 beginnen en woord 2 eindigt (ms na de start van de mp3), gemeten met qa/audio/rijm_zet.py
-const RIJM_TIJD = {"o-rijmen-deze-woorden-aap-schaap": [2332, 4034, 4960], "o-rijmen-deze-woorden-paard-taart": [2212, 4061, 4910], "o-rijmen-deze-woorden-plant-olifant": [2143, 3861, 4960], "o-rijmen-deze-woorden-mand-plant": [2119, 3875, 4620], "o-rijmen-deze-woorden-mand-olifant": [1935, 3726, 4440], "o-rijmen-deze-woorden-muis-kat": [2064, 4288, 5020], "o-rijmen-deze-woorden-bal-vis": [2124, 3973, 4440], "o-rijmen-deze-woorden-kip-mand": [2279, 4026, 4830], "o-rijmen-deze-woorden-koe-taart": [2062, 3879, 4680], "o-rijmen-deze-woorden-paard-vis": [2118, 3865, 4730], "o-rijmen-deze-woorden-schaap-hok": [2064, 4014, 4780], "o-rijmen-deze-woorden-egel-bal": [2237, 4041, 4780], "o-rijmen-deze-woorden-plant-koe": [2110, 3950, 4620]};
+const RIJM_TIJD = {"o-rijmen-deze-woorden-aap-schaap": [2332, 4034, 4960], "o-rijmen-deze-woorden-paard-taart": [2212, 4061, 4910], "o-rijmen-deze-woorden-plant-olifant": [2143, 3861, 4960], "o-rijmen-deze-woorden-mand-plant": [2119, 3875, 4620], "o-rijmen-deze-woorden-mand-olifant": [1935, 3726, 4440], "o-rijmen-deze-woorden-muis-kat": [2064, 4288, 5020], "o-rijmen-deze-woorden-bal-vis": [2124, 3973, 4440], "o-rijmen-deze-woorden-kip-mand": [2279, 4026, 4830], "o-rijmen-deze-woorden-koe-taart": [2062, 3879, 4680], "o-rijmen-deze-woorden-paard-vis": [2118, 3865, 4730], "o-rijmen-deze-woorden-schaap-hok": [2064, 4014, 4780], "o-rijmen-deze-woorden-egel-bal": [2237, 4041, 4780], "o-rijmen-deze-woorden-plant-koe": [2110, 3950, 4620], "o-rijmen-deze-woorden-muis-huis": [2116, 4112, 5040], "o-rijmen-deze-woorden-konijn-trein": [2200, 4065, 4910], "o-rijmen-deze-woorden-koekje-boekje": [2260, 4062, 4910], "o-rijmen-deze-woorden-blokken-sokken": [2190, 4069, 5090], "o-rijmen-deze-woorden-mand-hand": [2162, 4056, 4620], "o-rijmen-deze-woorden-kat-bad": [2175, 4045, 4860], "o-rijmen-deze-woorden-beer-peer": [2245, 4024, 4780], "o-rijmen-deze-woorden-maan-kraan": [2164, 4048, 4960], "o-rijmen-deze-woorden-sok-klok": [2212, 4146, 4910], "o-rijmen-deze-woorden-roos-doos": [2169, 4143, 5020], "o-rijmen-deze-woorden-huis-beer": [2265, 4240, 5020], "o-rijmen-deze-woorden-trein-peer": [2079, 3822, 4620], "o-rijmen-deze-woorden-boekje-sok": [2130, 3934, 4680], "o-rijmen-deze-woorden-sokken-hand": [2165, 3988, 4730], "o-rijmen-deze-woorden-bad-maan": [2257, 4016, 4830], "o-rijmen-deze-woorden-klok-muis": [2051, 3748, 4730], "o-rijmen-deze-woorden-kraan-koekje": [1911, 3725, 4680], "o-rijmen-deze-woorden-roos-konijn": [2073, 3968, 4830], "o-rijmen-deze-woorden-doos-blokken": [2173, 4103, 4465], "o-rijmen-deze-woorden-mand-beer": [2387, 4269, 5040]};
 // Lezen: woord bij prent, prent bij woord, woord leggen, zinnetje
 const LEESWOORDEN = ['kat', 'vis', 'koe', 'aap', 'kip', 'muis', 'hond', 'egel', 'eend', 'ezel', 'zebra', 'leeuw'];
 const ZINNETJES = [
@@ -2046,7 +2117,7 @@ function startKlank(niv) {
       return { sleutel: slugZin(tekst), tekst, traag: true, doel: [rijmt ? 'ja' : 'nee'], keuzes: ['ja', 'nee'], woordHtml: rijmHtml(a, b), item: `${a} – ${b}` };
     });
   } else if (niv === 2) {                                          // beginklank bij dieren en dingen
-    const pool = [...DIER_IDS().map(id => ({ id, klank: MODEL.dieren[id].klank })), ...Object.entries(MODEL.dingen).map(([d, k]) => ({ id: 'i:' + d, klank: k }))];
+    const pool = [...DIER_IDS().map(id => ({ id, klank: MODEL.dieren[id].klank })), ...Object.entries(MODEL.dingen).map(([d, k]) => ({ id: 'i:' + d, klank: k }))].filter(x => letterKlopt(x.klank));
     vragen = [];
     while (vragen.length < KLANK_VRAGEN) {
       const doel = kies(pool, 1)[0];
@@ -2058,7 +2129,7 @@ function startKlank(niv) {
       vragen.push({ sleutel: slugZin(tekst), tekst, doel: [doel.id], keuzes: schud([doel.id, ...twee.map(x => x.id)]), item: tekst + ' (' + doel.id.replace('i:', '') + ')', woord: MODEL.letter[doel.klank], lees: true, klank: doel.klank, begin: 'Wat begint met' });
     }
   } else {                                                         // letters: klank → letter, of letter → dier
-    const ids = DIER_IDS();
+    const ids = DIER_IDS().filter(id => letterKlopt(MODEL.dieren[id].klank));
     const doelen = [];                                             // elk dier met een andere beginletter
     schud(ids).forEach(x => { if (doelen.length < KLANK_VRAGEN && !doelen.some(d => MODEL.letter[MODEL.dieren[d].klank] === MODEL.letter[MODEL.dieren[x].klank])) doelen.push(x); });
     vragen = doelen.map((doel, i) => {
@@ -2077,7 +2148,7 @@ function startKlank(niv) {
   startKeuzespel(vragen, naamVan('klank'), false, false);
 }
 function rijmHtml(a, b) {
-  const plaatje = w => MODEL.dieren[w] ? `<img src="${beeld(w)}" alt="">` : MODEL.dingen[w] ? `<img src="ludo/${w}.webp" alt="">` : '';
+  const plaatje = w => MODEL.dieren[w] ? `<img src="${beeld(w)}" alt="">` : MODEL.dingen[w] ? `<img src="ludo/${w}.webp" alt="">` : `<img src="rijm/${w}.webp" alt="">`;
   return `<span class="rijmpaar"><span>${plaatje(a)}<b>${a}</b></span><span class="en oor" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 19a9 9 0 1 1 15 6.5c-2.2 1.8-3.4 3.4-3.4 5.6a4.5 4.5 0 0 1-8 2.6" stroke="currentColor" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M19.5 20a4 4 0 1 1 6.3 3.2" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg></span><span>${plaatje(b)}<b>${b}</b></span></span>`;
 }
 /* ---------------- tel en kies ---------------- */
@@ -2125,6 +2196,11 @@ function getalbeeld(n, tot = n, cls = '') {
 }
 function volgendeTelronde() {
   if (tv.nr >= tv.rondes.length) return spelKlaar();
+  $('t-veld').classList.toggle('zelf', !!tv.zelf);
+  if (tv.zelf) return volgendeZelfronde();
+  if (tv.verder) return volgendeTrap();
+  $('t-getallen').classList.toggle('janee', !!tv.evenveel);
+  if (tv.evenveel) return volgendeEvenveel();
   const r = tv.rondes[tv.nr];
   Object.assign(tv, { fouten: 0, eerste: null, bezig: false, start: performance.now() });
   $('t-getallen').classList.remove('focus');
@@ -2149,22 +2225,7 @@ function volgendeTelronde() {
       return `<img src="${beeld(r.id)}" alt=""${extra} style="left:${x}%;top:${y}%">`;
     }).join('') + '<div class="wolk" aria-hidden="true">?</div>';
   }
-  // drie getallen: het juiste en twee in de buurt
-  // niveau 1: foute keuzes ver weg, niveau 2: op 2 of 3 afstand, niveau 3: vlak ernaast
-  const afstanden = tv.niv === 1 ? [3, 4, 5, 6, 7] : tv.niv === 2 ? [2, 3] : [1, 2];
-  const aantalAnder = tv.niv === 4 ? 3 : 2;
-  const kandidaten = [...new Set(afstanden.flatMap(d => [r.n - d, r.n + d]))].filter(x => x >= 1 && x <= 10);
-  let andere = tv.niv >= 3 ? kandidaten.sort((a, b) => Math.abs(a - r.n) - Math.abs(b - r.n)).slice(0, aantalAnder) : schud(kandidaten).slice(0, 2);
-  if (andere.length < aantalAnder) andere = kies([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], aantalAnder, [r.n]);
-  $('t-getallen').innerHTML = '';
-  $('t-getallen').style.setProperty('--n', andere.length + 1);
-  schud([r.n, ...andere]).forEach(n => {
-    const b = document.createElement('button');
-    b.className = 'getal'; b.type = 'button'; b.dataset.n = n; b.setAttribute('aria-label', String(n));
-    b.innerHTML = `<b>${n}</b>${getalbeeld(n, n, 'mini')}`;
-    b.addEventListener('click', () => tikGetal(b, n));
-    $('t-getallen').appendChild(b);
-  });
+  tekenGetalknoppen(r);
   const telw = ['', 'één', 'twee', 'drie'][k];
   const tekst = r.flits ? 'Hoeveel vissen zag je?' : r.soort === 'erbij' ? (k === 1 ? 'Er komt er één bij. Hoeveel zijn er nu?' : `Er komen er ${telw} bij. Hoeveel zijn er nu?`)
     : r.soort === 'eraf' ? (k === 1 ? 'Er gaat er één weg. Hoeveel zijn er nu?' : `Er gaan er ${telw} weg. Hoeveel zijn er nu?`) : r.soort === 'na' ? `Welk getal komt na ${r.basis}?`
@@ -2188,11 +2249,245 @@ function volgendeTelronde() {
     later(() => { if (!tv.bezig) spreek(sleutel, tekst); }, 350);
   }
 }
+// drie getallen (niveau 4: vier): het juiste en de rest in de buurt
+function tekenGetalknoppen(r) {
+  // niveau 1: foute keuzes ver weg, niveau 2: op 2 of 3 afstand, niveau 3: vlak ernaast
+  const afstanden = tv.niv === 1 ? [3, 4, 5, 6, 7] : tv.niv === 2 ? [2, 3] : [1, 2];
+  const aantalAnder = tv.niv === 4 ? 3 : 2;
+  const kandidaten = [...new Set(afstanden.flatMap(d => [r.n - d, r.n + d]))].filter(x => x >= 1 && x <= 10);
+  let andere = tv.niv >= 3 ? kandidaten.sort((a, b) => Math.abs(a - r.n) - Math.abs(b - r.n)).slice(0, aantalAnder) : schud(kandidaten).slice(0, 2);
+  if (andere.length < aantalAnder) andere = kies([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], aantalAnder, [r.n]);
+  $('t-getallen').innerHTML = '';
+  $('t-getallen').style.setProperty('--n', andere.length + 1);
+  schud([r.n, ...andere]).forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'getal'; b.type = 'button'; b.dataset.n = n; b.setAttribute('aria-label', String(n));
+    b.innerHTML = `<b>${n}</b>${getalbeeld(n, n, 'mini')}`;
+    b.addEventListener('click', () => tikGetal(b, n));
+    $('t-getallen').appendChild(b);
+  });
+}
+/* ---------------- tel zelf (zijpaadje, 16/12, mockup B): het kind tikt elk dier aan, het dier wandelt naar het getalbeeld ---------------- */
+function startTelZelf(niv) {
+  const [min, max] = { 1: [1, 3], 2: [4, 6], 3: [5, 8], 4: [7, 10] }[niv];
+  let aantallen = schud(Array.from({ length: max - min + 1 }, (_, i) => min + i));
+  while (aantallen.length < 4) aantallen.push(min + Math.floor(Math.random() * (max - min + 1)));
+  const dieren = kies(IDS, 4);
+  tv = { rondes: aantallen.slice(0, 4).map((n, i) => ({ id: dieren[i], n, kriskras: niv >= 3 })), nr: 0, niv, zelf: true };
+  herhaalKnop = $('t-herhaal');
+  toonScherm('telspel'); volgendeTelronde();
+}
+function volgendeZelfronde() {
+  const r = tv.rondes[tv.nr], veld = $('t-veld'), n = r.n;
+  Object.assign(tv, { fouten: 0, eerste: null, bezig: false, start: performance.now(), geteld: 0 });
+  $('t-getallen').classList.remove('focus');
+  bolletjes($('t-bolletjes'), tv.rondes.length, tv.nr);
+  veld.classList.remove('verborgen', 'getalveld', 'alles');
+  veld.innerHTML = '<div class="tz-plank" aria-hidden="true"></div><div class="tz-wolk" aria-hidden="true"></div>';
+  // waar de dieren beginnen: op een rij, of kriskras in een raster van 5 x 2 met wat speling
+  let plekken;
+  if (r.kriskras) {
+    plekken = schud(Array.from({ length: 10 }, (_, c) => c)).slice(0, n)
+      .map(c => [12 + (c % 5) * 19 + (Math.random() * 6 - 3), (c < 5 ? 15 : 40) + (Math.random() * 7 - 3.5)]);
+  } else plekken = Array.from({ length: n }, (_, i) => [50 + (i - (n - 1) / 2) * Math.min(19, 88 / n), 28]);
+  const W = gbBreedte(n), stap = Math.min(13, 66 / W);
+  plekken.forEach(([x, y]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tz-dier'; b.setAttribute('aria-label', DIEREN[r.id].lw + ' ' + nm(r.id));
+    b.style.left = x + '%'; b.style.top = y + '%';
+    b.innerHTML = `<img src="${beeld(r.id)}" alt="">`;
+    b.addEventListener('click', () => {
+      if (b.dataset.nr || tv.bezig || tv.rondes[tv.nr] !== r) return;
+      const i = tv.geteld++, p = gbPlek(i);
+      b.dataset.nr = i + 1; b.classList.add('geteld');
+      b.style.left = (50 + (p.u - (W - 1) / 2) * stap) + '%'; b.style.top = (p.rij ? 88 : 69) + '%';
+      const wolk = veld.querySelector('.tz-wolk'); wolk.textContent = i + 1; wolk.classList.add('aan');
+      toon([523 + i * 40], .12, 'triangle', .12); tril(30);
+      spreek('getal-' + (i + 1), GETALWOORD[i + 1]);
+      if (tv.geteld < n) return;
+      later(() => {                                   // alles geteld: het getalbeeld schuift naar het midden, dan pas de vraag
+        veld.classList.add('alles'); wolk.classList.remove('aan');
+        veld.querySelectorAll('.tz-dier').forEach(d => { d.style.top = (gbPlek(d.dataset.nr - 1).rij ? 64 : 36) + '%'; });
+        tekenGetalknoppen(r);
+        $('t-getallen').style.visibility = 'visible';
+        tv.sleutel = 'tel-' + r.id; tv.tekst = `Hoeveel ${DIEREN[r.id].mv} zie je?`;
+        $('t-ondertitel').textContent = tv.tekst; tv.start = performance.now();
+        spreek(tv.sleutel, tv.tekst);
+      }, 1100);
+    });
+    veld.appendChild(b);
+  });
+  $('t-getallen').innerHTML = ''; $('t-getallen').style.visibility = 'hidden';
+  tv.tekst = 'Tik elk dier aan en tel mee.'; tv.sleutel = slugZin(tv.tekst);
+  $('t-ondertitel').textContent = tv.tekst;
+  later(() => { if (!tv.bezig && !tv.geteld) spreek(tv.sleutel, tv.tekst); }, 350);
+}
+/* ---------------- tel verder (zijpaadje, 16/12, mockup B): Ludo zegt twee getallen, het kind bouwt de trap af ---------------- */
+function startTelVerder(niv) {
+  const [starts, lang, stap] = { 1: [[1, 2], 4, 1], 2: [[2, 3, 4], 4, 1], 3: [[4, 5, 6], 5, 1], 4: [[10, 9, 8, 7], 5, -1] }[niv];
+  const rij = [];
+  while (rij.length < 5) rij.push(...schud(starts.slice()).filter(a => a !== rij[rij.length - 1]));
+  tv = { rondes: rij.slice(0, 5).map(a => ({ rij: Array.from({ length: lang }, (_, k) => a + k * stap), terug: stap < 0 })), nr: 0, niv, verder: true };
+  herhaalKnop = $('t-herhaal');
+  toonScherm('telspel'); volgendeTelronde();
+}
+function tekenTrap(r) {
+  const L = r.rij.length, b = Math.min(19, 96 / L), x0 = (100 - L * b) / 2;
+  const hoog = k => 32 + (r.terug ? L - 1 - k : k) * (34 / (L - 1));
+  $('t-veld').innerHTML = r.rij.map((n, k) => k > r.i ? '' :
+    `<div class="tv-trede${k === r.i ? ' vraag' : ''}" style="left:${x0 + k * b + b * .04}%;width:${b * .92}%;height:${hoog(k)}%"><b>${k === r.i ? '?' : n}</b>${k === r.i ? '' : getalbeeld(n, n, 'tv-gb')}</div>`).join('')
+    + `<img class="tv-ludo" src="ludo.webp" alt="" style="left:${x0 + (r.ludo + .5) * b}%;top:${100 - hoog(r.ludo)}%">`;
+  // Ludo springt van de vorige trede naar deze
+  const l = $('t-veld').querySelector('.tv-ludo');
+  if (r.ludo !== r.ludoWas) { l.classList.add('spring'); r.ludoWas = r.ludo; }
+}
+function zegTrap(r, tot, klaar) {                 // de zin, en dan de getallen die al op de trap staan
+  const nr = tv.nr;
+  const zeg = k => {
+    if (!tv || !tv.verder || tv.nr !== nr) return;
+    if (k >= tot) return klaar && klaar();
+    r.ludo = k; tekenTrap(r);
+    spreek('getal-' + r.rij[k], GETALWOORD[r.rij[k]], () => later(() => zeg(k + 1), 250));
+  };
+  spreek(tv.sleutel, tv.tekst, () => later(() => zeg(0), 200));
+}
+function volgendeTrap() {
+  const r = tv.rondes[tv.nr];
+  Object.assign(r, { i: 2, n: r.rij[2], ludo: 0, ludoWas: 0, missers: 0 });
+  Object.assign(tv, { fouten: 0, eerste: null, bezig: true, start: performance.now() });
+  $('t-getallen').classList.remove('focus');
+  $('t-getallen').innerHTML = ''; $('t-getallen').style.visibility = 'hidden';
+  bolletjes($('t-bolletjes'), tv.rondes.length, tv.nr);
+  $('t-veld').classList.remove('verborgen', 'getalveld', 'alles');
+  tv.tekst = r.terug ? 'Tel maar terug.' : 'Tel maar verder.'; tv.sleutel = slugZin(tv.tekst);
+  $('t-ondertitel').textContent = tv.tekst;
+  tekenTrap(r);
+  later(() => zegTrap(r, 2, () => {
+    tekenGetalknoppen(r); $('t-getallen').style.visibility = 'visible';
+    tv.bezig = false; tv.start = performance.now();
+  }), 350);
+}
+function trapJuist(knop, r) {
+  knop.classList.remove('hint'); knop.classList.add('juist'); tril(60);
+  r.missers += tv.fouten; tv.fouten = 0;
+  r.ludo = r.i; r.i++; tekenTrap(r);
+  spreek('getal-' + r.n, GETALWOORD[r.n], () => later(() => {
+    if (r.i < r.rij.length) { r.n = r.rij[r.i]; tekenGetalknoppen(r); tv.bezig = false; return; }
+    juistGeluid();
+    $('t-getallen').style.visibility = 'hidden';
+    log({ spel: naamVan(huidigSpel), item: r.rij.join(' '), juist_eerste: tv.eerste, tikken: r.missers + r.rij.length - 2, hint: r.missers >= 2, tijd: (performance.now() - tv.start) / 1000 });
+    tv.nr++; later(volgendeTelronde, 1500);
+  }, 450));
+}
+/* ---------------- nog evenveel? (zijpaadje, 16/12, mockup A): elk dier heeft een vriendje, de vriendjes schuiven uit elkaar ---------------- */
+const VRIENDJES = [['hond', 'kat'], ['kip', 'varken'], ['muis', 'egel'], ['koe', 'schaap'], ['aap', 'leeuw'], ['konijn', 'eend'], ['paard', 'ezel'], ['pinguin', 'vis']];
+function startEvenveel(niv) {
+  const [min, max] = { 1: [2, 3], 2: [3, 4], 3: [4, 6], 4: [6, 8] }[niv];
+  const weg = schud(Math.random() < .5 ? [true, false, false, false] : [true, true, false, false]);   // altijd ja én nee, anders leert het kind alleen "ja" tikken
+  const paren = schud(VRIENDJES.slice());
+  tv = { rondes: weg.map((w, i) => ({ paar: paren[i], N: min + Math.floor(Math.random() * (max - min + 1)), weg: w, schuif: niv > 1, n: w ? 'nee' : 'ja' })), nr: 0, niv, evenveel: true };
+  herhaalKnop = $('t-herhaal');
+  toonScherm('telspel'); volgendeTelronde();
+}
+function volgendeEvenveel() {
+  const r = tv.rondes[tv.nr], veld = $('t-veld'), N = r.N;
+  Object.assign(tv, { fouten: 0, eerste: null, bezig: true, start: performance.now() });
+  $('t-getallen').classList.remove('focus');
+  $('t-getallen').innerHTML = ''; $('t-getallen').style.visibility = 'hidden';
+  bolletjes($('t-bolletjes'), tv.rondes.length, tv.nr);
+  veld.classList.remove('verborgen', 'getalveld', 'alles'); veld.innerHTML = '';
+  r.dicht = Math.min(15, 66 / N);
+  r.x = (i, stap, aantal) => 50 + (i - (aantal - 1) / 2) * stap;
+  const maak = (id, x, top) => {
+    const d = document.createElement('img');
+    d.className = 'ev-dier'; d.src = beeld(id); d.alt = '';
+    d.style.left = x + '%'; d.style.top = top + '%'; d.style.width = `min(${(r.dicht * .92).toFixed(1)}cqw, 30cqh)`;
+    veld.appendChild(d); return d;
+  };
+  r.boven = []; r.onder = [];
+  for (let i = 0; i < N; i++) { r.boven.push(maak(r.paar[0], r.x(i, r.dicht, N), 28)); r.onder.push(maak(r.paar[1], r.x(i, r.dicht, N), 72)); }
+  tv.tekst = 'Kijk goed. Elk dier heeft een vriendje.'; tv.sleutel = slugZin(tv.tekst);
+  $('t-ondertitel').textContent = tv.tekst;
+  later(() => spreek(tv.sleutel, tv.tekst, () => later(() => {
+    if (r.weg) {                                   // eentje loopt weg; de rest verdeelt zich, zodat een gat niets verklapt
+      const d = r.onder.splice(Math.floor(Math.random() * N), 1)[0];
+      d.classList.add('gaat'); d.style.left = '112%'; setTimeout(() => d.remove(), 1500);
+    }
+    const k = r.onder.length;
+    if (r.schuif) r.onder.forEach((d, i) => { d.style.left = r.x(i, 96 / N * N / k, k) + '%'; });
+    later(() => {
+      tv.tekst = 'Heeft elk dier nog een vriendje?'; tv.sleutel = slugZin(tv.tekst);
+      $('t-ondertitel').textContent = tv.tekst;
+      tekenJaNee(); tv.bezig = false; tv.start = performance.now();
+      spreek(tv.sleutel, tv.tekst);
+    }, 1900);
+  }, 700)), 350);
+}
+function tekenJaNee() {
+  const vak = $('t-getallen'); vak.innerHTML = ''; vak.style.setProperty('--n', 2);
+  [['ja', 'Ja', '✓'], ['nee', 'Nee', '✕']].forEach(([k, woord, teken]) => {
+    const b = document.createElement('button');
+    b.className = 'getal'; b.type = 'button'; b.dataset.n = k; b.setAttribute('aria-label', woord);
+    b.innerHTML = `<i>${teken}</i><b>${woord}</b>`;
+    b.addEventListener('click', () => tikJaNee(b, k));
+    vak.appendChild(b);
+  });
+  vak.style.visibility = 'visible';
+}
+function bewijsVriendjes(r, klaar) {               // iedereen weer naast elkaar, en een lijntje per paar
+  const veld = $('t-veld');
+  veld.querySelectorAll('.ev-lijn').forEach(x => x.remove());
+  r.onder.forEach((d, i) => { d.style.left = r.x(i, r.dicht, r.N) + '%'; });
+  later(() => {
+    r.onder.forEach((d, i) => later(() => {
+      const l = document.createElement('span'); l.className = 'ev-lijn'; l.style.left = d.style.left;
+      veld.appendChild(l); toon([523 + i * 40], .12, 'triangle', .12);
+    }, i * 450));
+    later(() => { if (r.weg) r.boven[r.N - 1].classList.add('alleen'); later(klaar, 500); }, r.onder.length * 450);
+  }, 1400);
+}
+function tikJaNee(knop, k) {
+  if (tv.bezig) return;
+  const r = tv.rondes[tv.nr];
+  if (tv.eerste === null) tv.eerste = k === r.n;
+  tv.bezig = true; stopSpraak();
+  if (k === r.n) {
+    knop.classList.remove('hint'); knop.classList.add('juist'); tril(60);
+    const tijd = (performance.now() - tv.start) / 1000;
+    bewijsVriendjes(r, () => {
+      juistGeluid();
+      const zin = r.weg ? 'Nee, er is er eentje weggelopen.' : 'Ja, het zijn er nog evenveel!';
+      $('t-ondertitel').textContent = zin;
+      spreekZin(zin, () => {
+        log({ spel: naamVan(huidigSpel), item: `${r.N} ${r.weg ? 'eentje weg' : 'evenveel'}`, juist_eerste: tv.eerste, tikken: tv.fouten + 1, hint: tv.fouten >= 1, tijd });
+        tv.nr++; later(volgendeTelronde, 1300);
+      });
+    });
+  } else {
+    tv.fouten++;
+    knop.classList.remove('fout'); void knop.offsetWidth; knop.classList.add('fout');
+    foutGeluid(); tril([30, 40, 30]);
+    bewijsVriendjes(r, () => {                     // fout: eerst laten zien hoe het zit, dan mag het kind opnieuw
+      document.querySelector(`#t-getallen .getal[data-n="${r.n}"]`)?.classList.add('hint');
+      tv.bezig = false; spreek(tv.sleutel, tv.tekst);
+    });
+  }
+}
 function tikGetal(knop, n) {
   if (tv.bezig) return;
   const r = tv.rondes[tv.nr];
   if (tv.eerste === null) tv.eerste = n === r.n;
   tv.bezig = true; stopSpraak();
+  if (n === r.n && tv.verder) return trapJuist(knop, r);
+  if (n === r.n && tv.zelf) {                                        // tel zelf: het kind heeft al geteld, dus niet nog eens voortellen
+    knop.classList.remove('hint'); knop.classList.add('juist'); tril(60);
+    spreek('getal-' + n, GETALWOORD[n], () => {
+      juistGeluid();
+      log({ spel: naamVan(huidigSpel), item: `${r.kriskras ? 'kriskras ' : ''}${r.n} ${DIEREN[r.id].mv}`, juist_eerste: tv.eerste, tikken: tv.fouten + 1, hint: tv.fouten >= 2, tijd: (performance.now() - tv.start) / 1000 });
+      tv.nr++; later(volgendeTelronde, 1300);
+    });
+    return;
+  }
   if (n === r.n) {
     knop.classList.remove('hint'); knop.classList.add('juist', 'telt');
     $('t-veld').classList.remove('verborgen');
@@ -2547,18 +2842,19 @@ function legInRij(kaart, item, vak) {
 }
 
 /* ---------------- sleep en plaats: verhaaltjes in Ludo's kamer ---------------- */
-// Elke ronde is een verhaaltje van 2 of 3 opdrachten. Het kind zet een ding (of Ludo) waar het wil;
+// Elke ronde is een verhaaltje van 2 tot 4 opdrachten. Het kind zet een ding (of Ludo) waar het wil;
 // de app rekent uit waar dat volgens de opdracht moet staan en kijkt of het in de buurt is.
-const GROOT_S = { hok: 42, mand: 28, plant: 30, lampje: 24, tapijt: 50, kussen: 22, bal: 13, koekje: 11, appel: 12, pepertje: 11, taart: 15, knuffel: 17, vlieger: 30, blokken: 15, ludo: 34 };   // 11/12: naar echte verhoudingen t.o.v. Ludo
+const GROOT_S = { hok: 42, mand: 28, plant: 30, lampje: 24, tapijt: 50, kussen: 22, bal: 13, koekje: 11, appel: 12, pepertje: 11, taart: 15, knuffel: 17, vlieger: 30, blokken: 15, trein: 27, boekje: 16, peer: 12, sokken: 16, doos: 28, ludo: 34 };   // 11/12: naar echte verhoudingen t.o.v. Ludo
 const GROND = 90;                                           // onderkant van de dingen vooraan (in cqh)
 const ACHTER = 78;                                          // achterste rij: grote meubels staan tegen de muur
-const ACHTERAAN = ['hok', 'plant', 'lampje', 'mand'];
+const ACHTERAAN = ['hok', 'plant', 'lampje', 'mand', 'doos'];
+const RIJM_DINGEN = ['trein', 'boekje', 'peer', 'sokken', 'doos'];   // prenten uit het rijmspel (rijm/), alleen in de verhaaltjes van niveau 4
 // diepte: vooraan groter, achteraan kleiner (y = onderkant in cqh)
 const diepte = y => Math.max(.9, Math.min(1.25, 1.1 + (Math.min(y, GROND) - ACHTER) * .0125));   // achteraan 1,1×, vooraan 1,25× (kamer C: spullen groter)
-const dingBeeld = id => id === 'ludo' ? 'ludo.webp' : `ludo/${id}.webp`;
+const dingBeeld = id => id === 'ludo' ? 'ludo.webp' : `${RIJM_DINGEN.includes(id) ? 'rijm' : 'ludo'}/${id}.webp`;
 let sv = null, handjeGetoond = false;
 function startSleep(niv) {
-  const rondes = schud(VERHALEN.filter(v => v.niveau === Math.min(niv, 3))).slice(0, 3);
+  const rondes = schud(VERHALEN.filter(v => v.niveau === Math.min(niv, 4))).slice(0, 3);
   sv = { rondes, nr: 0, niv };
   herhaalKnop = $('s-herhaal');
   toonScherm('sleepspel'); volgendVerhaal();
@@ -2615,10 +2911,11 @@ function doelPlek(st, kant) {
                z = (ref.z ?? ref.y * 2) + 1; break;
     case 'naast': x = ref.x + vrijeKant * (ref.s / 2 + s0 / 2 + 2); y = ref.id === 'tapijt' || ref.op ? GROND : ref.y; break;   // op dezelfde rij als het ding
     case 'voor': y = Math.min(99, ref.y + 7); x = ref.x + ref.s * (Object.values(sc).some(o => o.op === ref.id) ? .42 : .15); z = (ref.z ?? ref.y * 2) + 5; break;   // zit er iets in, dan opzij zodat het zichtbaar blijft
-    case 'achter': y = ref.y - Math.max(12, ref.s * .3); x = ref.x - ref.s * .12; z = Math.max(1, (ref.z ?? ref.y * 2) - 5); break;   // steekt er net boven uit (nooit achter de muur)
+    case 'achter': y = ref.y - Math.max(12, ref.s * .3); x = ref.x - ref.s * (s0 < ref.s * .6 ? .45 : .12); z = Math.max(1, (ref.z ?? ref.y * 2) - 5); break;   // steekt er net boven uit (nooit achter de muur); een klein ding piept opzij
     case 'onder': y = ref.y + 3; x = ref.x + ref.s * .1; z = (ref.z ?? ref.y * 2) - 1; s = s0 * .9; break;   // piept er net onder uit
     case 'tussen': { const r2 = sc[st.ref2]; x = (ref.x + r2.x) / 2; y = Math.max(ref.y, r2.y); break; }
   }
+  if (st.ding === 'tapijt' && ['naast', 'tussen'].includes(st.rel)) y = GROND + 4;   // een tapijt ligt op de vloer, ook naast iets tegen de muur
   s *= diepte(['op', 'in', 'onder', 'achter'].includes(st.rel) ? ref.y : y);   // wat op of in iets ligt, krijgt de diepte van dat ding
   return { x, y, s, z };
 }
@@ -2675,7 +2972,7 @@ function volgendeStap() {
   gekozenSleep = null;
   // de bak: niveau 1 alleen het nodige, niveau 2 met 1 ander, niveau 3 alles van dit verhaaltje dat nog moet komen
   const nog = v.stappen.slice(sv.stap).map(x => x.ding);
-  let bak = sv.niv === 1 ? [st.ding] : sv.niv === 2 ? [st.ding, ...kies(Object.keys(GROOT_S).filter(k => !sv.scene[k] && !nog.includes(k)), 1)] : sv.niv === 4 ? [...new Set(nog), ...kies(Object.keys(GROOT_S).filter(k => !sv.scene[k] && !nog.includes(k)), 2)] : [...new Set(nog)];
+  let bak = sv.niv === 1 ? [st.ding] : sv.niv === 2 ? [st.ding, ...kies(Object.keys(GROOT_S).filter(k => !sv.scene[k] && !nog.includes(k) && !RIJM_DINGEN.includes(k)), 1)] : sv.niv === 4 ? [...new Set(nog), ...kies(Object.keys(GROOT_S).filter(k => !sv.scene[k] && !nog.includes(k)), 2)] : [...new Set(nog)];
   $('s-bak').innerHTML = '';
   schud(bak).forEach(id => {
     const b = document.createElement('button');
@@ -3137,7 +3434,8 @@ function houdVast(el) {
 houdVast($('menu-logo')); houdVast($('ouderknop'));
 $('k-oor').addEventListener('click', () => $('k-herhaal').click());
 $('k-herhaal').addEventListener('click', () => { if (kv && !kv.bezig && kv.vragen[kv.nr]) { const v = kv.vragen[kv.nr]; v.klank ? spreekKlank(v.begin, v.klank, v.tekst) : spreek(v.sleutel, v.tekst); } });
-$('t-herhaal').addEventListener('click', () => { if (tv && !tv.bezig) spreek(tv.sleutel, tv.tekst); });
+$('t-herhaal').addEventListener('click', () => { if (!tv || tv.bezig || (tv.evenveel && $('t-getallen').style.visibility === 'hidden')) return; if (!tv.verder) return spreek(tv.sleutel, tv.tekst);
+  const r = tv.rondes[tv.nr]; tv.bezig = true; zegTrap(r, r.i, () => { tv.bezig = false; }); });
 $('mm-herhaal').addEventListener('click', () => { if (mm && !mm.bezig) spreek(mm.sleutel, mm.tekst); });
 $('mm-oor').addEventListener('click', () => $('mm-herhaal').click());
 $('r-herhaal').addEventListener('click', () => { if (rv && !rv.bezig) spreek(rv.sleutel, rv.tekst); });
@@ -3157,7 +3455,7 @@ const HET_DIER = new Set(['konijn', 'paard', 'varken', 'schaap', 'nijlpaard']); 
 const STOPS = [false, true].flatMap(tocht => ZONES.flatMap((z, r) => PAD_SPELLEN.map((spel, i) => ({ i: (tocht ? 21 : 0) + r * 7 + i, ronde: r + 1, spel, dier: z.dieren[i], tocht }))));
 const GEWOON = STOPS.filter(s => !s.tocht), TOCHT = STOPS.filter(s => s.tocht);
 const stopNiveau = s => (s.tocht ? TOCHT_NIV : ZONE_NIV)[leeftijd()][s.ronde - 1];
-const stopSleutel = s => (s.tocht ? 't' : 's') + s.i;
+const stopSleutel = s => (s.tocht ? 't' : 's') + (s.zij ? 'z' + s.ronde + '-' + s.spel : s.i);
 // plaats op de kaart in %: onderaan van links naar rechts, midden terug, bovenaan weer naar rechts
 const PAD_XY = [[13, 85], [25, 83], [37, 79], [50, 84], [62, 87], [74, 80], [86, 72],
                 [86, 52], [74, 50], [62, 52], [50, 49], [38, 47], [26, 45], [14, 38],
@@ -3167,8 +3465,36 @@ const dierImg = id => `<img src="${beeld(id)}" alt="" onerror="this.onerror=null
 // sterren per stop: alleen wat op die stop zelf verdiend is (14/12: geen geleende sterren meer van spel+niveau)
 const stopSterren = s => (vg().stopster || {})[stopSleutel(s)] || 0;
 const tochtOpen = () => vg().allesOpen || GEWOON.every(s => stopSterren(s) > 0);
-const stopOpen = s => vg().allesOpen || s.i === 0 || (s.i === 21 ? tochtOpen() : stopSterren(STOPS[s.i - 1]) > 0);
+const stopOpen = s => vg().allesOpen || (s.zij ? stopSterren(STOPS[s.i]) > 0 : false) || (!s.zij && s.i === 0) || !s.zij && (s.i === 21 ? tochtOpen() : stopSterren(STOPS[s.i - 1]) > 0);
 const volgendeStop = () => STOPS.find(s => stopSterren(s) === 0 && stopOpen(s)) || null;
+// ---------- zijpaadjes (16/12, mockup A): extra stops naast het pad ----------
+// Ze hangen aan een gewone stop (`bij` = plaats in de zone), gaan open zodra die 1 ster heeft en blokkeren niets:
+// ze zitten niet in STOPS, dus volgorde, stopnummers, Grote tocht en bewaarde sterren blijven zoals ze waren.
+// Een zijpaadje verschijnt pas als zijn spel bestaat (`start` = startfunctie per niveau). Uitproberen: index.html?zijpaadjes
+const ZIJPADEN = [
+  { spel: 'telzelf',   naam: 'Tel zelf',      bij: 1, icoon: '1 2 3', start: startTelZelf, proef: 'tel' },
+  { spel: 'evenveel',  naam: 'Nog evenveel?', bij: 3, icoon: '= ?',   start: startEvenveel, proef: 'meer' },
+  { spel: 'telverder', naam: 'Tel verder',    bij: 4, icoon: '…',     start: startTelVerder, proef: 'tel' },
+];
+const ZIJ_PROEF = new URLSearchParams(location.search).has('zijpaadjes');
+const ZIJ_XY = [[[34, 67], [81, 26], [50, 24]], [[31, 50], [66, 58], [93, 64]], [[43, 67], [70, 55], [49, 30]]];   // per bord, in %
+const ZIJ_XY_STAAND = [[[42, 94], [80, 32], [58, 28]], [[43, 43], [52, 93], [51, 63]], [[58, 66], [61, 31], [37, 33]]];   // idem, op het staande bord
+function zijStops(zz) {
+  const basis = (zz > 2 ? 21 : 0) + (zz % 3) * 7;
+  return ZIJPADEN.map((z, k) => ({ ...z, k, zij: true, i: basis + z.bij, ronde: zz % 3 + 1, tocht: zz > 2, dier: STOPS[basis + z.bij].dier }))
+    .filter(z => z.start || ZIJ_PROEF);
+}
+function zijHtml(zz, staand) {
+  const zij = zijStops(zz), XY = (staand ? BORD_STAAND : BORD_ROUTE)[zz % 3].xy, P = (staand ? ZIJ_XY_STAAND : ZIJ_XY)[zz % 3];
+  if (!zij.length) return '';
+  return `<svg class="zijlijn" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${zij.map(z => `<path class="${stopOpen(z) ? '' : 'dicht'}" d="M${XY[z.bij]} L${P[z.k]}"/>`).join('')}</svg>`
+    + zij.map(z => { const st = stopSterren(z), open = stopOpen(z);
+      return `<button class="stop zij${open ? '' : ' dicht'}${open && !st ? ' wenk' : ''}${st ? ' gedaan' : ''}" type="button" data-zij="${z.k}" style="left:${P[z.k][0]}%;top:${P[z.k][1]}%"
+        aria-label="${z.naam}${open ? '' : ', nog dicht'}"><b>${z.icoon}</b><u>${z.naam}</u>
+        <span class="stopst">${[1, 2, 3].map(k => `<i class="${k <= st ? 'vol' : ''}">★</i>`).join('')}</span></button>`; }).join('');
+}
+// na een gewone stop wijst Ludo eerst naar het zijpaadje dat eraan hangt, zolang dat nog niet gespeeld is
+const zijNa = s => s.zij ? null : zijStops((s.tocht ? 3 : 0) + s.ronde - 1).find(z => z.i === s.i && stopOpen(z) && !stopSterren(z)) || null;
 function padD(pts, b, h) {                                       // vloeiende lijn door de stops (Catmull-Rom)
   const P = pts.map(([x, y]) => [x * b / 100, y * h / 100]);
   let d = `M${P[0][0]} ${P[0][1]}`;
@@ -3189,9 +3515,17 @@ const BORD_ROUTE = [
   { start: [4, 92], xy: [[16, 82], [42, 84], [68, 79], [86, 55], [60, 47], [34, 49], [15, 27]], einde: [[40, 14], [74, 13]] },   // huis: slinger
   { start: [6, 6], xy: [[14, 28], [16, 58], [32, 82], [56, 82], [78, 68], [84, 40], [66, 20]], einde: [[86, 8]] },               // boerderij: hoefijzer
   { start: [4, 94], xy: [[18, 80], [48, 86], [78, 78], [86, 46], [66, 18], [32, 20], [16, 50]], einde: [[30, 58], [50, 50]] }];  // dierentuin: spiraal
-function bordMaat(w, h) {                                           // vullen als er weinig wegvalt, anders helemaal tonen
-  const vul = Math.max(w / BORD_W, h / BORD_H), past = Math.min(w / BORD_W, h / BORD_H), k = vul / past <= 1.12 ? vul : past;
-  return [BORD_W * k, BORD_H * k];
+// Staand bord (16/12, keuze C): eigen Gemini-bord (896×1200) per zone, zonder plekjes; stops liggen op de weg. via = bochtpunten voor het spoor vóór stop k.
+const STAAND_W = 896, STAAND_H = 1200;
+const BORD_STAAND = [
+  { start: [2, 88], xy: [[16, 81], [42, 79], [70, 80], [87, 56], [56, 50], [24, 45], [32, 11]], via: { 3: [[86, 71]], 6: [[11, 32], [16, 16]] } },   // huis: slinger in drie lagen
+  { start: [10, 2], xy: [[14, 28], [16, 50], [30, 70], [52, 76], [73, 64], [75, 40], [66, 24]], via: {} },                                       // boerderij: hoefijzer
+  { start: [4, 94], xy: [[28, 88], [66, 88], [88, 58], [80, 16], [34, 12], [13, 40], [34, 68]],
+    via: { 2: [[84, 82]], 3: [[89, 30]], 4: [[60, 10]], 5: [[16, 20]], 6: [[16, 62]] } }];                                                    // dierentuin: spiraal
+const kaartStaand = pad => pad.clientWidth < pad.clientHeight;
+function bordMaat(w, h, bw = BORD_W, bh = BORD_H) {                 // vullen als er weinig wegvalt, anders helemaal tonen
+  const vul = Math.max(w / bw, h / bh), past = Math.min(w / bw, h / bh), k = vul / past <= 1.12 ? vul : past;
+  return [bw * k, bh * k];
 }
 const zoneOpen = z => z === 3 ? tochtOpen() : (z === 0 || vg().allesOpen || stopSterren(STOPS[(z > 3 ? 21 : 0) + (z % 3) * 7 - 1]) > 0);   // z 0-2 gewoon, 3-5 Grote tocht
 const zoneStops = z => STOPS.slice((z > 2 ? 21 : 0) + (z % 3) * 7, (z > 2 ? 21 : 0) + (z % 3) * 7 + 7);
@@ -3250,42 +3584,44 @@ function tekenKaart() {
       kaartZone = r; toon([523, 659], .1, 'triangle', .12); tekenKaart();
     }));
   } else {                                                          // ingezoomd: één zone met 7 grote stops
-    const zz = kaartZone, tocht = zz > 2, r = zz % 3, basis = tocht ? 3 : 0, R = BORD_ROUTE[r], XY = R.xy;
-    const stops = zoneStops(zz), [bw, bh] = bordMaat(pad.clientWidth, pad.clientHeight);
+    const zz = kaartZone, tocht = zz > 2, r = zz % 3, basis = tocht ? 3 : 0, staand = kaartStaand(pad), R = (staand ? BORD_STAAND : BORD_ROUTE)[r], XY = R.xy;
+    const stops = zoneStops(zz), [bw, bh] = staand ? bordMaat(pad.clientWidth, pad.clientHeight, STAAND_W, STAAND_H) : bordMaat(pad.clientWidth, pad.clientHeight);
     let tot = 0; stops.forEach((s, k) => { if (stopOpen(s)) tot = k; });       // gouden spoor tot de laatste open stop
-    const spoor = [R.start, ...XY.slice(0, tot + 1)];
-    pad.style.setProperty('--bw', bw + 'px');
+    const spoor = [R.start, ...XY.slice(0, tot + 1).flatMap((p, k) => [...((R.via || {})[k] || []), p])];
+    pad.style.setProperty('--bw', (staand ? bw * 1.2 : bw) + 'px');                  // staand: stops even groot als op een liggend bord van die breedte × 1,2
     kaartMaat = pad.clientWidth + 'x' + pad.clientHeight;
     if (!bw) { requestAnimationFrame(() => { if (kaartZone === zz && pad.clientWidth) tekenKaart(); }); }
     const pijl = (k, d) => { const z = r + d; if (z < 0 || z > 2) return '';
       return `<button class="zonepijl ${k}${zoneOpen(basis + z) ? '' : ' dicht'}" type="button" data-z="${basis + z}" aria-label="${ZONES[z].naam}">${d < 0 ? '‹' : '›'}</button>`; };
+    const knoppen = `<button class="naarkaart" type="button" aria-label="Naar de kaart"><span aria-hidden="true">‹</span> Kaart</button>
+      <span class="zonechip">${tocht ? RUGZAK + 'Grote tocht · ' : ''}${ZONES[r].naam} <b>★ ${zoneSterren(zz)}</b></span>
+      ${pijl('links', -1)}${pijl('rechts', 1)}`;                    // staand: op het scherm zelf, want het bord mag aan de randen wat wegvallen
     pad.innerHTML = `
       <div class="padbeeld vaag" style="background-image:url(achtergrond/${ZONEBEELD[r]}.webp)" aria-hidden="true"></div>
-      <div class="bord${tocht ? ' avond' : ''}" style="width:${bw}px;height:${bh}px;background-image:url(achtergrond/kaart/${tocht ? 'tocht-' : ''}${ZONEBEELD[r]}.webp)">
+      <div class="bord${tocht ? ' avond' : ''}" style="width:${bw}px;height:${bh}px;background-image:url(achtergrond/kaart/${staand ? 'staand-' : ''}${tocht ? 'tocht-' : ''}${ZONEBEELD[r]}.webp)">
       <svg class="spoor" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${spoor.length > 1 ? `<path class="sp-onder" d="${padD(spoor, 100, 100)}"/><path class="sp-goud" d="${padD(spoor, 100, 100)}"/>` : ''}</svg>
-      <button class="naarkaart" type="button" aria-label="Naar de kaart"><span aria-hidden="true">‹</span> Kaart</button>
-      <span class="zonechip">${tocht ? RUGZAK + 'Grote tocht · ' : ''}${ZONES[r].naam} <b>★ ${zoneSterren(zz)}</b></span>
-      ${pijl('links', -1)}${pijl('rechts', 1)}
+      ${staand ? '' : knoppen}
       ${stops.map((s, k) => {
         const [x, y] = XY[k], st = stopSterren(s), open = stopOpen(s), isNu = nu && nu.i === s.i;
         return `<button class="stop${open ? '' : ' dicht'}${isNu ? ' nu' : ''}${st ? ' gedaan' : ''}" type="button" data-i="${s.i}" style="left:${x}%;top:${y}%"
           aria-label="${DIERNAAM[s.dier] || s.dier}: ${naamVan(s.spel)}${open ? '' : ', nog dicht'}">
           ${dierImg(s.dier)}<span class="stoplogo">${LOGOS[s.spel] || ''}</span>
           <span class="stopst">${[1, 2, 3].map(k => `<i class="${k <= st ? 'vol' : ''}">★</i>`).join('')}</span></button>`;
-      }).join('')}
+      }).join('')}${zijHtml(zz, staand)}
       ${nu && nu.ronde === r + 1 && !!nu.tocht === tocht ? (() => { const k = (nu.i % 21) - r * 7, [x, y] = XY[k];
         // kwam Ludo van een vorige stop in deze zone? dan staat hij eerst daar en wandelt hij naar de nieuwe stop
         const van = ludoOpKaart && ludoOpKaart.zz === zz && ludoOpKaart.k < k ? XY[ludoOpKaart.k] : null;
         reisNaar = van ? { x, y, spiegel: x < van[0], tocht } : null;
         const [lx, ly] = van || [x, y], pose = van && !tocht ? 'ludo-loop' : tocht ? 'ludo-rugzak' : kiesLudo('begroet');
         return `<span class="padludo${lx < 20 ? ' rechts' : ''}${van && x < van[0] ? ' spiegel' : ''}" style="left:${lx}%;top:${ly}%"><img class="ludo-leeft h-${pose}" src="ludo/${pose}.webp" alt=""></span>`; })() : ''}
-      </div><div class="padx" aria-hidden="true">${WEZENS[r]()}</div>`;
+      </div>${staand ? knoppen : ''}<div class="padx" aria-hidden="true">${WEZENS[r]()}</div>`;
     if (nu && nu.ronde === r + 1 && !!nu.tocht === tocht) ludoOpKaart = { zz, k: (nu.i % 21) - r * 7 };
     if (reisNaar) { const doel = reisNaar, pl = pad.querySelector('.padludo'); reisNaar = null;
       later(() => { pl.classList.toggle('rechts', doel.x < 20); pl.style.left = doel.x + '%'; pl.style.top = doel.y + '%'; }, 500);
       [700, 1100, 1500, 1900].forEach(t => later(() => ludoFx(pl.querySelector('img'), 'wolk', 2), t));   // stofwolkjes onder het wandelen
       later(() => { pl.classList.remove('spiegel'); zetLudo(pl.querySelector('img'), doel.tocht ? 'ludo-rugzak' : kiesLudo('begroet')); }, 2200); }
-    pad.querySelectorAll('.stop').forEach(b => b.addEventListener('click', () => kiesStop(STOPS[Number(b.dataset.i)], b)));
+    pad.querySelectorAll('.stop:not(.zij)').forEach(b => b.addEventListener('click', () => kiesStop(STOPS[Number(b.dataset.i)], b)));
+    pad.querySelectorAll('.stop.zij').forEach(b => b.addEventListener('click', () => kiesStop(zijStops(zz).find(z => z.k === Number(b.dataset.zij)), b)));
     pad.querySelector('.naarkaart').addEventListener('click', () => { kaartZone = null; tekenKaart(); });
     pad.querySelectorAll('.zonepijl').forEach(b => b.addEventListener('click', () => {
       const z = Number(b.dataset.z);
@@ -3332,15 +3668,15 @@ window.addEventListener('resize', () => { const st = $('pad').clientWidth + 'x' 
 function kiesStop(s, knop) {
   if (!stopOpen(s)) {
     wiebel(knop); foutGeluid();
-    const nu = volgendeStop(); const doel = nu && $('pad').querySelector(`.stop[data-i="${nu.i}"]`);
+    const nu = s.zij ? STOPS[s.i] : volgendeStop(); const doel = nu && $('pad').querySelector(`.stop[data-i="${nu.i}"]`);
     doel?.classList.add('wijs'); later(() => doel?.classList.remove('wijs'), 2600);
     return spreek('eerst-stop', 'Speel eerst het spelletje dat oplicht.');
   }
   const naam = DIERNAAM[s.dier] || s.dier;
   $('stop-dier').src = beeld(s.dier); $('stop-dier').onerror = function () { this.onerror = null; this.src = POOTJE; };
-  $('stop-naam').textContent = naamVan(s.spel);
+  $('stop-naam').textContent = s.zij ? s.naam : naamVan(s.spel);
   $('stop-ronde').textContent = `bij ${HET_DIER.has(s.dier) ? 'het' : 'de'} ${naam} · ${s.tocht ? 'Grote tocht · ' : ''}${ZONES[s.ronde - 1].naam}`;
-  $('stop-vb').innerHTML = voorbeeld(s.spel, Math.min(3, stopNiveau(s)));
+  $('stop-vb').innerHTML = s.zij ? `<b class="zij-vb">${s.icoon}</b>` : voorbeeld(s.spel, Math.min(3, stopNiveau(s)));
   const st = stopSterren(s);
   $('stop-ster').innerHTML = [1, 2, 3].map(k => `<i class="${k <= st ? 'vol' : ''}">★</i>`).join('');
   $('stop-speel').textContent = st ? (st < 3 ? 'Nog eens, voor meer sterren' : 'Nog eens spelen') : 'Spelen';
@@ -3350,9 +3686,9 @@ function kiesStop(s, knop) {
 }
 function speelStop(s) {
   kaartZone = (s.tocht ? 3 : 0) + s.ronde - 1; huidigeStop = s;
-  huidigSpel = s.spel;
-  document.querySelectorAll('.spelnaam').forEach(e => e.textContent = naamVan(s.spel));
-  if (!vg().open.includes(s.spel)) { vg().open.push(s.spel); bewaar(); }
+  huidigSpel = s.zij && !s.start ? s.proef : s.spel;
+  document.querySelectorAll('.spelnaam').forEach(e => e.textContent = s.zij ? s.naam : naamVan(s.spel));
+  if (!s.zij && !vg().open.includes(s.spel)) { vg().open.push(s.spel); bewaar(); }
   startNiveau(stopNiveau(s));
 }
 $('stop-sluit').addEventListener('click', () => { $('stopkaart').hidden = true; });
