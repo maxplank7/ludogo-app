@@ -678,6 +678,11 @@ span.zt-ludo { height: 92%; aspect-ratio: .8; }
 .rugzakgroot .rugzak { width: 90px; height: 90px; }
 .medaille { width: 110px; height: 110px; }
 .lp-medaille { position: absolute; z-index: 91; width: 8cqh; left: 50%; top: 73%; translate: -50% -50%; pointer-events: none; }
+/* na de finale: de gouden beker op een plankje aan de muur, linksboven; die plek blijft altijd vrij (21/12, mockup A) */
+.lp-beker { position: absolute; z-index: 5; left: 14%; top: 31%; translate: -50% -100%; width: 17cqh; display: grid; justify-items: center; pointer-events: none; filter: drop-shadow(0 .6cqh .5cqh rgba(61,50,38,.25)); }
+.lp-beker .beker { width: 11cqh; height: 11cqh; display: block; }
+.lp-beker i { display: block; width: 17cqh; height: 1.6cqh; border-radius: .6cqh; background: #b97a4a; }
+@media (orientation: portrait) { .lp-beker { left: 20%; top: 47%; } }   /* rechtop is het wolkje breed: de beker hangt lager, boven het lampje */
 
 /* Lezen */
 .kaart .leeswoord { font-size: 18cqw; color: var(--paars); }
@@ -2960,7 +2965,7 @@ function volgendVerhaal() {
   Object.assign(sv, { stap: 0, scene: {} });
   bolletjes($('s-bolletjes'), sv.rondes.length, sv.nr);
   const t = $('s-toneel'); t.innerHTML = '<div class="muur"></div><div class="vloer"></div><div class="plint"></div><div class="raam"><img src="kamer/raam.webp" alt=""></div><svg class="slinger" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 Q200 30 400 4" fill="none" stroke="#c9b79c" stroke-width="1.4"/><g opacity=".75"><polygon points="20,7 34,9 26,26" fill="#f4b6c2"/><polygon points="62,13 76,14 68,31" fill="#bfe0d9"/><polygon points="104,17 118,18 110,35" fill="#f7dc9a"/><polygon points="146,20 160,20 152,37" fill="#c8c2ec"/><polygon points="188,21 202,21 195,38" fill="#f4b6c2"/><polygon points="230,20 244,20 237,37" fill="#bfe0d9"/><polygon points="272,18 286,17 280,34" fill="#f7dc9a"/><polygon points="314,14 328,13 322,30" fill="#c8c2ec"/><polygon points="356,9 370,8 365,25" fill="#f4b6c2"/></g></svg>';
-  const W = toneelBreedte();
+  const W = toneelBreedte(); sv.W = W; sv.K = schaalS();     // de breedte en schaal waarmee de kamer getekend is (zie zetBreedteS)
   v.start.forEach(d => { const y = d.id === 'tapijt' ? GROND + 4 : ACHTERAAN.includes(d.id) ? ACHTER : GROND, s = grootteS(d.id) * diepte(Math.min(y, GROND));
     const o = { id: d.id, x: binnen(W * d.x / 100, s), y, s, z: d.id === 'tapijt' ? 1 : undefined }; sv.scene[d.id] = o; tekenDing(o); });
   wipLater(sv.nr);
@@ -3040,6 +3045,8 @@ function zetDing(knop, id, cx, cy) {
     const o = sv.scene[id] || { id }, oud = { x: o.x, y: o.y };
     Object.assign(o, doel, { gluur: st.rel === 'onder' }); sv.scene[id] = o; tekenDing(o);
     o.op = st.rel === 'in' || st.rel === 'op' ? st.ref : null;            // wat in of op iets ligt, verhuist mee
+    Object.values(sv.scene).forEach(c => { if (c.bij === id && c.op !== id) c.bij = null; });   // wat naast het ding stond, blijft staan als het verhuist
+    o.bij = st.rel === 'tussen' ? null : st.ref;                         // het hoort bij dat ding, ook als de tablet draait (zetBreedteS)
     if (oud.x !== undefined) Object.values(sv.scene).forEach(c => { if (c.op === id) { c.x += o.x - oud.x; c.y += o.y - oud.y; c.z = (o.z ?? Math.round(o.y * 2)) + 1; tekenDing(c); } });
     o.el.classList.remove('wip'); void o.el.offsetWidth; o.el.classList.add('wip');
     knop.classList.add('weg');
@@ -3052,7 +3059,7 @@ function zetDing(knop, id, cx, cy) {
     foutGeluid(); tril([30, 40, 30]);
     if (sv.fouten >= 2) {
       document.querySelector(`#s-bak .sleepdier[data-id="${st.ding}"]`)?.classList.add('hint');
-      if (!$('s-toneel').querySelector('.doelhint')) $('s-toneel').insertAdjacentHTML('beforeend', zoneVan(st).map(z => `<div class="doelhint zone" style="left:${z.x1}cqh;top:${z.y1}cqh;width:${z.x2 - z.x1}cqh;height:${Math.min(100, z.y2) - z.y1}cqh"></div>`).join(''));
+      if (!$('s-toneel').querySelector('.doelhint')) toonZones(st);
     }
     const nu = st; naLudo(() => { if (!sv.bezig && sv.rondes[sv.nr]?.stappen[sv.stap] === nu) spreek(sv.sleutel, sv.tekst); }, 650);
   }
@@ -3064,11 +3071,44 @@ function einde(v) {
   const pose = { slaap: 'ludo-slaap', eet: 'ludo-eet', speel: 'ludo-speel', hoera: 'ludo-hoera' }[v.einde];
   if (ludo) { ludo.el.src = `ludo/${pose}.webp`; ludo.el.onerror = () => { ludo.el.onerror = null; ludo.el.src = 'ludo/ludo-hoera.webp'; }; ludo.el.classList.add('wip');
     later(() => { ludo.el.classList.remove('wip'); ludo.el.classList.add('ludo-leeft', 'h-' + pose); if (pose === 'ludo-eet' || pose === 'ludo-speel') ludoFx(ludo.el, 'hart', 3); else if (pose === 'ludo-hoera') ludoFx(ludo.el, 'ster', 4); }, 650); }
-  if (v.einde === 'slaap') $('s-toneel').insertAdjacentHTML('beforeend', `<div class="zzz" style="left:${(ludo || sv.scene.mand || { x: 50 }).x + 8}cqh;top:${(ludo || { y: 60, s: 30 }).y - (ludo || { s: 30 }).s * .62}cqh">Zzz</div>`);
+  if (v.einde === 'slaap') { const p = zzzPlek(); $('s-toneel').insertAdjacentHTML('beforeend', `<div class="zzz" style="left:${p.x}cqh;top:${p.y}cqh">Zzz</div>`); }
   feestGeluid();
   ludoZeg({ slaap: 'slaap', eet: 'eten', speel: 'speel', hoera: 'juist' }[v.einde]);
   sv.nr++; naLudo(volgendVerhaal, 2800);
 }
+// de hint na 2 fouten: de zones waar het ding mag staan
+function toonZones(st) { $('s-toneel').insertAdjacentHTML('beforeend', zoneVan(st).map(z => `<div class="doelhint zone" style="left:${z.x1}cqh;top:${z.y1}cqh;width:${z.x2 - z.x1}cqh;height:${Math.min(100, z.y2) - z.y1}cqh"></div>`).join('')); }
+function zzzPlek() { const ludo = sv.scene.ludo; return { x: Math.min((ludo || sv.scene.mand || { x: 50 }).x + 8, toneelBreedte() - 14), y: (ludo || { y: 60, s: 30 }).y - (ludo || { s: 30 }).s * .62 }; }   // Zzz blijft in de kamer, ook rechtop
+// De tablet draait midden in een verhaaltje: de kamer wordt breder of smaller. Wat los staat, schuift mee;
+// wat bij iets hoort (erop, erin, ernaast, erachter …), blijft erbij. Zoals de Android-app (zetBreedte), 21/12.
+function zetBreedteS() {
+  if (!sv?.scene || !sv.W || !$('sleepspel').classList.contains('actief')) return;
+  const W = toneelBreedte();
+  if (!isFinite(W) || W <= 0 || Math.abs(W - sv.W) < .5) return;
+  const f = W / sv.W, k = schaalS() / sv.K, was = {}, klaar = new Set();
+  sv.W = W; sv.K = schaalS();
+  Object.values(sv.scene).forEach(o => { was[o.id] = { x: o.x, y: o.y }; });
+  const schuif = o => {
+    if (klaar.has(o.id)) return; klaar.add(o.id);
+    const bij = o.bij ? sv.scene[o.bij] : null;
+    if (bij) schuif(bij);                                    // eerst het ding waar het bij hoort
+    const { x, y } = was[o.id]; o.s *= k;
+    if (!bij) o.x = binnen(x * f, o.s);
+    else {
+      const b = was[bij.id];
+      o.x = bij.x + (x - b.x) * k;
+      if (y < b.y) o.y = bij.y - (b.y - y) * k;               // erop, erin of erachter
+      if (!o.op) o.x = binnen(o.x, o.s);
+    }
+    if (o.el) tekenDing(o);
+  };
+  Object.values(sv.scene).forEach(schuif);
+  const st = sv.rondes[sv.nr]?.stappen[sv.stap], hints = $('s-toneel').querySelectorAll('.doelhint');
+  if (hints.length) { hints.forEach(x => x.remove()); if (st) toonZones(st); }
+  const z = $('s-toneel').querySelector('.zzz');
+  if (z) { const p = zzzPlek(); Object.assign(z.style, { left: p.x + 'cqh', top: p.y + 'cqh' }); }
+}
+window.addEventListener('resize', () => { clearTimeout(window.sleepT); window.sleepT = setTimeout(zetBreedteS, 150); });   // alleen als het scherm verandert (draaien), niet bij een nieuw bakje: dan blijft de kamer stil
 function toonHandje(st) {
   const knop = document.querySelector(`#s-bak .sleepdier[data-id="${st.ding}"]`); if (!knop) return;
   const a = knop.getBoundingClientRect(), r = $('s-toneel').getBoundingClientRect(), d = doelPlek(st);
@@ -3196,6 +3236,7 @@ function tekenLudo() {
     `<button class="ding ${w.soort}" type="button" data-id="${w.id}" aria-label="${w.id}" style="left:${w.x}%;top:${w.y}%;width:${w.b}cqh;z-index:${w.z ?? Math.round(w.y)}"><img src="ludo/${w.id}.webp" alt=""></button>`).join('');
   $('lp-dingen').querySelectorAll('.ding.speelgoed').forEach(b => b.addEventListener('click', () => speelMet(b)));
   if (v.medaille) $('lp-dingen').insertAdjacentHTML('beforeend', `<span class="lp-medaille">${MEDAILLE}</span>`);
+  if (v.finale) $('lp-dingen').insertAdjacentHTML('beforeend', `<span class="lp-beker">${BEKER}<i></i></span>`);   // de finale beloofde een gouden beker voor zijn kamer (21/12, mockup A)
   // Ludo's wolkje met 3 wensen
   $('lp-wensen').innerHTML = wensen().map(id => { const w = WINKEL.find(x => x.id === id); if (!w) return '';
     return `<button class="wens${v.pot < w.prijs ? ' te-duur' : ''}" type="button" data-id="${w.id}" aria-label="${w.id}, ${w.prijs} sterren"><img src="ludo/${w.id}.webp" alt="">${sterrenRij(w.prijs)}</button>`; }).join('');
@@ -3766,11 +3807,12 @@ function toonMedaille() {
   later(() => spreek('medaille', 'Hoera! Ludo krijgt een medaille. Je hebt de hele Grote tocht gespeeld.'), 1500);
 }
 const MEDAILLE = `<svg class="medaille" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h8l4 18h-8zM34 4h8l-4 18h-8z" fill="#ff4976"/><circle cx="32" cy="40" r="18" fill="#f5c542" stroke="#a46a3c" stroke-width="3"/><path d="M32 30l3 6 6.5 1-4.7 4.5 1.1 6.5L32 45l-5.9 3 1.1-6.5L22.5 37l6.5-1z" fill="#fff4b0"/></svg>`;
+const BEKER = `<svg class="beker" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#f5c542" stroke="#a46a3c" stroke-width="2"/><path d="M18 12H9a8 8 0 0 0 9 12M46 12h9a8 8 0 0 1-9 12" fill="none" stroke="#a46a3c" stroke-width="3"/><rect x="28" y="36" width="8" height="10" fill="#f5c542"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#a46a3c"/></svg>`;
 function toonFinale() {
   const v = vg(); v.finale = true; bewaar();
   $('zone-titel').textContent = 'Alle sterren! Hoera!';
   $('zone-tekst').textContent = 'Ludo krijgt een gouden beker voor zijn kamer.';
-  $('zone-extra').innerHTML = `<svg class="beker" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#f5c542" stroke="#a46a3c" stroke-width="2"/><path d="M18 12H9a8 8 0 0 0 9 12M46 12h9a8 8 0 0 1-9 12" fill="none" stroke="#a46a3c" stroke-width="3"/><rect x="28" y="36" width="8" height="10" fill="#f5c542"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#a46a3c"/></svg>
+  $('zone-extra').innerHTML = `${BEKER}
     <p class="teaser">Binnenkort: een nieuwe wereld om te ontdekken…</p>`;
   zetLudo($('zone-ludo'), 'ludo-hoera');
   $('zonelaag').hidden = false; feestGeluid(); later(feestGeluid, 900);
