@@ -157,6 +157,7 @@ button:focus-visible { outline: 4px solid var(--roos); outline-offset: 4px; }
 /* 14/12 keuze A: de vraag groot bovenaan met een luisterknop, de dieren groot in het midden van hun veld */
 .vraagrij { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 1.6vw, 18px); }
 .vraagrij .ondertitel { font-size: clamp(20px, 4.4vh, 40px); color: var(--paars); font-weight: 600; line-height: 1.2; min-height: 0; }
+@media (orientation: portrait) { .vraagrij .ondertitel { font-size: min(clamp(20px, 4.4vh, 40px), 4.4vw); } }   /* rechtop past de vraag naast de luisterknop, zoals in de Android-app (21/12) */
 .meerspel .meervelden { width: min(100%, 160vh); justify-self: center; }
 .meervelden { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 3vw, 36px); min-height: 0; }
 .meerveld { position: relative; border: 0; border-radius: 32px; background: var(--kaart); box-shadow: 0 10px 0 var(--weide); overflow: hidden; container-type: size; min-height: 0; }
@@ -179,7 +180,7 @@ button:focus-visible { outline: 4px solid var(--roos); outline-offset: 4px; }
 .sleepkloon { position: fixed; z-index: 50; pointer-events: none; translate: -50% -50%; filter: drop-shadow(0 10px 8px rgba(0,0,0,.18)); }
 .rijkaart, .sleepdier, .rijvak, .plek { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .rijkaart img, .sleepdier img { -webkit-user-drag: none; }
-.gekozen { box-shadow: 0 10px 0 var(--roos), 0 0 0 6px var(--roos) !important; }
+.sleepkeuze { box-shadow: 0 10px 0 var(--roos), 0 0 0 6px var(--roos) !important; }   /* eigen naam (21/12): .gekozen hoort bij het oudermenu */
 
 /* Op een rij */
 .rijspel { grid-template-rows: auto auto auto minmax(0, 1fr) auto; gap: 10px; }
@@ -234,6 +235,7 @@ button:focus-visible { outline: 4px solid var(--roos); outline-offset: 4px; }
 #feest { grid-template-rows: auto 1fr; align-content: stretch; }
 #feest .sterren { margin-top: 2vh; font-size: clamp(56px, 11vh, 110px); }
 .feest-midden { display: flex; align-items: center; justify-content: center; gap: 4vw; min-height: 0; }
+@media (orientation: portrait) { .feest-midden { flex-direction: column; gap: 24px; } .feest-hoofd { max-width: calc(100vw - 48px); } }   /* rechtop: Ludo boven de knop, anders viel de knop op 800 breed buiten het scherm (21/12, zoals de Android-app) */
 .feest-keuze { display: flex; align-items: center; gap: 20px; }
 .feest-hoofd { display: flex; align-items: center; gap: 18px; border: 0; border-radius: 40px; background: var(--goed); color: #fff; padding: 18px 30px 18px 18px; box-shadow: 0 10px 0 var(--goed-donker, #15a34c); font: inherit; animation: hint 1.4s ease-in-out infinite 2.5s; }
 .feest-hoofd .fh-beeld { width: clamp(110px, 20vh, 170px); aspect-ratio: 1; background: #fff; border-radius: 26px; display: grid; place-items: center; position: relative; overflow: visible; }
@@ -758,6 +760,13 @@ span.zt-ludo { height: 92%; aspect-ratio: .8; }
   .zijbalk .ballon { display: none; }
   .zijbalk .ouderknop { flex: none; }
   .zijbalk .naar-ludo { white-space: nowrap; }
+  /* 21/12, zoals de Android-app: wat in het kaartje staat, krimpt mee met zijn breedte (onder 560 px), zodat "Naar Ludo" niet meer over "Ouders" schuift */
+  .ludokaart { container-type: inline-size; gap: 0; padding: 8px 0; }
+  .ludokaart .zij-ludo { aspect-ratio: .82; object-fit: contain; }
+  .ludokaart > :not(.ballon) + :not(.ballon) { margin-left: clamp(9.9px, 3.2143cqw, 18px); }
+  .ludokaart .pot { font-size: clamp(19.8px, 6.4286cqw, 36px); } .ludokaart #menu-pot { margin-right: 0; }   /* alles in het midden, met gelijke ruimte ertussen */
+  .zijbalk .ludokaart .naar-ludo { font-size: clamp(15.4px, 5cqw, 28px); padding: .43em clamp(13.2px, 4.2857cqw, 24px); gap: .36em; }
+  .zijbalk .ludokaart .naar-ludo svg { width: 1.07em; height: 1.07em; }
 }
 
 /* ===== Layouts 12/11 (keuzes van het canvas) ===== */
@@ -869,7 +878,7 @@ span.zt-ludo { height: 92%; aspect-ratio: .8; }
 .stopvb .vb .mk { background: #fff; border-radius: 10px; display: grid; place-items: center; flex: none; box-shadow: 0 3px 0 var(--weide); }
 .stopvb .vb .rug { background: var(--paars); border-radius: 6px; }
 .stopblad .groen, .stopblad #stop-speel { max-width: 100%; box-sizing: border-box; }
-#stop-speel { width: 100%; font-size: clamp(20px, min(3.4vh, 6.4vw), 34px); line-height: 1.15; padding: 14px 18px; border-radius: 999px; }
+#stop-speel { width: 100%; justify-content: center; text-align: center; font-size: clamp(20px, min(3.4vh, 6.4vw), 34px); line-height: 1.15; padding: 14px 18px; border-radius: 999px; }
 .stopkop { padding-right: 46px; max-width: 100%; box-sizing: border-box; }
 .stopkop b { overflow-wrap: normal; hyphens: none; }
 @media (max-width: 520px) { .stopkop b { font-size: clamp(18px, 5.4vw, 26px); } .stopkop img { width: clamp(56px, 16vw, 80px); } .stopkop small { font-size: 13px; } }
@@ -2723,9 +2732,9 @@ function sleepbaar(knop, selector, bijLos) {
       if (kloon && verst < 30) { kloon.remove(); kloon = null; knop.classList.remove('weg'); }   // kwam de vinger nooit verder dan 30 px, dan was het een tik
       if (!kloon) {                                          // gewone tik: kiezen
         if (ev.type === 'pointercancel') return;
-        document.querySelectorAll('.gekozen').forEach(x => x.classList.remove('gekozen'));
+        document.querySelectorAll('.sleepkeuze').forEach(x => x.classList.remove('sleepkeuze'));
         gekozenSleep = gekozenSleep && gekozenSleep.knop === knop ? null : { knop, bijLos };
-        if (gekozenSleep) knop.classList.add('gekozen');
+        if (gekozenSleep) knop.classList.add('sleepkeuze');
         return;
       }
       kloon.remove(); knop.classList.remove('weg');
@@ -2745,7 +2754,7 @@ function ruimKlonenOp() { document.querySelectorAll('.sleepkloon, .handje').forE
 function tikDoel(doel, x, y) {                               // tik op een vak of plek nadat een kaart gekozen is
   if (!gekozenSleep) return;
   const { knop, bijLos } = gekozenSleep;
-  gekozenSleep = null; knop.classList.remove('gekozen');
+  gekozenSleep = null; knop.classList.remove('sleepkeuze');
   bijLos(doel, x, y);
 }
 
